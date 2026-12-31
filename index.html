@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClassMiss.in – Teacher Activity Tool</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f3f6fc;
+  color: #243047;
+}
+
+header {
+  background: linear-gradient(120deg, #173c9b, #2563eb);
+  color: white;
+  text-align: center;
+  padding: 35px 15px;
+}
+
+header h1 {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+header p {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1150px;
+  margin: auto;
+  padding: 30px 18px 45px;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.section-title h2 {
+  color: #173c9b;
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+
+.section-title p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.activity-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.activity-card {
+  background: white;
+  border-radius: 17px;
+  overflow: hidden;
+  box-shadow: 0 5px 18px rgba(30, 60, 120, 0.10);
+  transition: 0.25s;
+  border: 1px solid #e5eaf4;
+}
+
+.activity-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 25px rgba(30, 60, 120, 0.16);
+}
+
+.activity-card img {
+  width: 100%;
+  height: 185px;
+  object-fit: cover;
+  display: block;
+  background: #eaf0ff;
+}
+
+.card-content {
+  padding: 19px;
+}
+
+.card-content h3 {
+  color: #173c9b;
+  font-size: 19px;
+  margin-bottom: 9px;
+}
+
+.card-content p {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 45px;
+  margin-bottom: 16px;
+}
+
+.activity-link {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  background: #2563eb;
+  color: white;
+  padding: 12px;
+  border-radius: 9px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.activity-link:hover {
+  background: #173c9b;
+}
+
+.coming {
+  background: #e9efff;
+  color: #2450a8;
+  cursor: default;
+}
+
+footer {
+  text-align: center;
+  padding: 22px 12px;
+  background: #173c9b;
+  color: white;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+@media (max-width: 850px) {
+  .activity-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 550px) {
+  header h1 {
+    font-size: 24px;
+  }
+
+  .activity-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .activity-card img {
+    height: 200px;
+  }
+
+  .container {
+    padding: 23px 14px 35px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>ClassMiss.in – Teacher Activity Tool</h1>
+  <p>Create engaging and interactive learning activities for your students.</p>
+  <p>Making Teaching Interactive and Digital Learning Engaging.</p>
+</header>
+
+<main class="container">
+
+  <div class="section-title">
+    <h2>Interactive Activity Centre</h2>
+    <p>Choose an activity to create, edit and use in your classroom.</p>
+  </div>
+
+  <div class="activity-grid">
+
+    <!-- 1. DRAG AND DROP -->
+    <div class="activity-card">
+      <img src="https://images.openai.com/static-rsc-4/90xLJTo6oOtcjOq-ja35r3FTqAAoEIXjLe9ZbzOLMUOR2epG55UfxkxZltaF7t0gH73VkhJB1yt39Vq8eJKeoFKx5gQtcyJNpcMfjtnEbn7dsmqOOOa8Go8CPgu4anGzfwdRnoqRLT3Z4jRyp-pjK5w3WnDOC3E0hxj3nTlE-kE?purpose=inline"
+           alt="Drag and Drop Activity">
+      <div class="card-content">
+        <h3>1. Drag and Drop</h3>
+        <p>Drag words, numbers or pictures and place them in the correct answer areas.</p>
+        <a class="activity-link coming" href="drag-drop.html">Open Activity</a>
+      </div>
+    </div>
+
+    <!-- 2. DRAG LIST DOWN -->
+    <div class="activity-card">
+      <img src="https://images.openai.com/static-rsc-4/BvCjDDNAbj3jeYnZrCq4o5P5ekKhwGZ8umfINdFTXAofYqzXu5Ad2l51Maz7LSO28qOnSUgSDIv8mJI7ZKdCwz5MPRkRgGKRuRyrI4fCDhM28A3Ct2YBJtmR2GWpR0xkSvi1qwvZB3isljhPZpcZyp1HS92z9R1Jo3WrgA18JLE?purpose=inline"
+           alt="Drag List Down Activity">
+      <div class="card-content">
+        <h3>2. Drag List Down</h3>
+        <p>Arrange shuffled words, numbers or items into the correct vertical order.</p>
+        <a class="activity-link coming" href="drag-list-down.html">Open Activity</a>
+      </div>
+    </div>
+
+    <!-- 3. LABEL DIAGRAM -->
+    <div class="activity-card">
+      <img src="https://images.openai.com/static-rsc-4/zE_KhIE1zCSLxL97J54r4z0rkkcqfg6DQ3pJ97ghoQm9RJ0HWUWMye1Ik74HMI9AciXJWk2qSbJ2pMluIb2DKh1NrbeKgYXHJJg7jOkq8Xmy2yyRa7TZiW4HXm7mkCZcOgR91SZEB-4gTl7kiZ0e9atJbY1xEs-4rCISF4nKy1I?purpose=inline"
+           alt="Label Diagram Activity">
+      <div class="card-content">
+        <h3>3. Label Diagram</h3>
+        <p>Drag the correct labels and place them on the matching parts of a diagram.</p>
+        <a class="activity-link coming" href="label-diagram.html">Open Activity</a>
+      </div>
+    </div>
+
+    <!-- 4. MATCHING -->
+    <div class="activity-card">
+      <img src="https://images.openai.com/static-rsc-4/QBK6S-mv0HQfAcXBK1UFgL8POKdG75UirKj65I3xOuQ4bmGahTzM0Zl4Tnyl88nc4wIVpClO014xn-9C0Oh-Hk0xzTMdLeDowTkgv7Z0ySq7rZFJuRzsNfsxhEYV2TSmGGBCvQ5YSuaCATr9hQHwwJZyls6qZyNipanf77BNtsw?purpose=inline"
+           alt="Matching Activity">
+      <div class="card-content">
+        <h3>4. Matching</h3>
+        <p>Match words, pictures, questions and answers using lines or drag and drop.</p>
+        <a class="activity-link coming" href="matching.html">Open Activity</a>
+      </div>
+    </div>
+
+    <!-- 5. ARRANGE ORDER -->
+    <div class="activity-card">
+      <img src="https://images.openai.com/static-rsc-4/xUYWdNIBeLw4koIFYyES1ty7NQ1MitCPGV9p4WS_rObJqEU2VuAH2d6WHWHOq2BfpfHoIjqCKkm6GvoAUsF667RKv2byEPG7W1nFLKvoTvh_QkwS4IduWr7RwH4SExu8ni8B3-pucbW5mIqjUM1oku7BzhB68H49RvLtrcnQuqY?purpose=inline"
+           alt="Arrange Order Activity">
+      <div class="card-content">
+        <h3>5. Arrange Order</h3>
+        <p>Put pictures, sentences, events or steps into the correct sequence.</p>
+        <a class="activity-link coming" href="arrange-order.html">Open Activity</a>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <strong>ClassMiss.in</strong><br>
+  EdTech Solutions, Digital Content & Academic Support<br>
+  Making Teaching Interactive and Digital Learning Engaging.
+</footer>
+
+</body>
+</html>

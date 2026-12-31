@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClassMiss.in — Model 01: Drag-and-Drop Matching Activity</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --ink: #172033;
+      --muted: #52607a;
+      --border: #cfd8e6;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --ok: #15803d;
+      --ok-soft: #f0fdf4;
+      --bad: #b91c1c;
+      --bad-soft: #fef2f2;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    .app {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 24px 20px 56px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.5rem;
+    }
+
+    .instructions {
+      margin: 0;
+      color: var(--muted);
+      max-width: 66ch;
+    }
+
+    .hud {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .score-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 8px 14px;
+      font-weight: 600;
+    }
+
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    button.active-toggle {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    button.danger {
+      border-color: #fecaca;
+      background: var(--bad-soft);
+      color: var(--bad);
+    }
+
+    button:focus-visible,
+    .term:focus-visible,
+    .drop-zone:focus-visible,
+    textarea:focus-visible,
+    input:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .teacher-panel {
+      display: none;
+      background: var(--surface);
+      border: 1.5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(23, 32, 51, 0.08);
+    }
+
+    .teacher-panel.open { display: block; }
+
+    .teacher-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 760px) {
+      .teacher-grid { grid-template-columns: 1fr; }
+    }
+
+    label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    textarea,
+    input[type="number"],
+    input[type="text"] {
+      width: 100%;
+      font: inherit;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .pairs-section {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      margin-bottom: 14px;
+    }
+
+    .pairs-header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .pairs-header h2 {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    .pair-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pair-row {
+      display: grid;
+      grid-template-columns: minmax(150px, 1fr) minmax(240px, 2.4fr) auto;
+      gap: 10px;
+      align-items: center;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    @media (max-width: 760px) {
+      .pair-row { grid-template-columns: 1fr; }
+    }
+
+    .teacher-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .teacher-status {
+      font-size: 0.875rem;
+      color: var(--ok);
+      font-weight: 600;
+    }
+
+    .teacher-error {
+      color: var(--bad);
+    }
+
+    .hotkey-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .hotkey-hints {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .hotkey-chip {
+      font-size: 0.875rem;
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .hotkey-chip[aria-current="true"] {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      font-weight: 600;
+    }
+
+    .board {
+      display: grid;
+      grid-template-columns: minmax(220px, 1fr) minmax(320px, 1.8fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 760px) {
+      .board { grid-template-columns: 1fr; }
+    }
+
+    .column-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+
+    .terms {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .term {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      font-weight: 600;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+      cursor: grab;
+      transition: opacity 0.15s, border-color 0.15s, background 0.15s;
+    }
+
+    .term:active { cursor: grabbing; }
+    .term[data-grabbed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+    .term[data-placed="true"] { opacity: 0.48; }
+    .term.is-dragging-source { opacity: 0.35; }
+
+    .drag-ghost {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 9999;
+      pointer-events: none;
+      margin: 0;
+      padding: 12px 16px;
+      background: var(--surface);
+      border: 2px solid var(--accent);
+      border-radius: var(--radius);
+      font-weight: 600;
+      color: var(--ink);
+      box-shadow: 0 12px 28px rgba(23, 32, 51, 0.22);
+      transform: translate3d(-9999px, -9999px, 0);
+      will-change: transform;
+    }
+
+    .targets {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .target-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: 1fr minmax(170px, 230px);
+      gap: 14px;
+      align-items: center;
+    }
+
+    @media (max-width: 600px) {
+      .target-card { grid-template-columns: 1fr; }
+    }
+
+    .drop-zone {
+      min-height: 54px;
+      border: 2px dashed var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--bg);
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .show-spots .drop-zone {
+      border-style: solid;
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .drop-zone.is-over {
+      border-style: solid;
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .drop-zone.is-correct {
+      border-style: solid;
+      border-color: var(--ok);
+      background: var(--ok-soft);
+      color: var(--ok);
+      font-weight: 600;
+    }
+
+    .drop-zone.is-incorrect {
+      border-style: solid;
+      border-color: var(--bad);
+      background: var(--bad-soft);
+      color: var(--bad);
+      font-weight: 600;
+    }
+
+    .blank-slot {
+      display: inline-flex;
+      align-items: center;
+      min-width: 110px;
+      padding: 2px 8px;
+      margin: 0 2px;
+      border-radius: 7px;
+      border: 1.5px dashed var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .blank-slot.filled {
+      border-style: solid;
+      background: var(--ok-soft);
+      border-color: var(--ok);
+      color: var(--ok);
+    }
+
+    .clear-btn {
+      padding: 4px 8px;
+      font-size: 0.8rem;
+      border-radius: 7px;
+    }
+
+    .completion {
+      margin-top: 20px;
+      padding: 16px 18px;
+      border-radius: var(--radius);
+      border: 1px solid var(--ok);
+      background: var(--ok-soft);
+      color: var(--ok);
+      font-weight: 600;
+      display: none;
+    }
+
+    .completion.visible { display: block; }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+  </style>
+<script type="application/json" id="cm-m01-embedded-data">{"teacherModeDefault":false,"pointValue":1,"statementTemplate":"{{description}} — Answer: {{blank}}","items":[{"id":"t1","term":"HTTP","description":"Stateless protocol used to transfer web pages and resources."},{"id":"t2","term":"DOM","description":"Tree representation of a document that scripts can query and update."},{"id":"t3","term":"ARIA","description":"Attributes that expose roles, states, and labels to assistive tech."},{"id":"t4","term":"CORS","description":"Browser mechanism controlling cross-origin requests from a script."},{"id":"t5","term":"JWT","description":"Compact token format often used for stateless auth claims."},{"id":"t6","term":"CDN","description":"Distributed edge network that caches static assets closer to users."},{"id":"t7","term":"SQL","description":"Declarative language for querying relational tables."},{"id":"t8","term":"Webhook","description":"HTTP callback triggered when an event occurs in another service."}]}</script><script>window.__CM_M01_STUDENT_ONLY__ = true;</script></head>
+<body>
+  <main class="app" id="m01App" data-model-id="cm_m01_drag_match">
+    <header>
+      <div>
+        <h1>Matching Drag-and-Drop Activity</h1>
+        <p class="instructions">
+          Select and hold a term in the left column to move it to the matching description on the right.
+        </p>
+      </div>
+      <div class="hud">
+        <div class="score-pill" id="scoreDisplay" aria-live="polite">0 / 8</div>
+        <button type="button" id="spotsBtn" aria-pressed="false" title="Use to see the location of the spots.">
+          Show spots
+        </button>
+        <button type="button" id="resetBtn" title="Use to restart activity.">
+          Restart
+        </button>
+        
+      </div>
+    </header>
+
+    
+
+    <section class="hotkey-bar" aria-label="Keyboard navigation help">
+      <div class="hotkey-hints" id="hotkeyList">
+        <span class="hotkey-chip" data-hotkey="Enter / Space">Enter or Space: Pick up or drop</span>
+        <span class="hotkey-chip" data-hotkey="Tab">Tab: Cycle hotkeys &amp; controls</span>
+        <span class="hotkey-chip" data-hotkey="Escape">Escape: Cancel selection</span>
+      </div>
+      <button type="button" id="toggleHelpBtn" aria-expanded="true">Hide keys</button>
+    </section>
+
+    <div class="board">
+      <section aria-labelledby="termsHeading">
+        <h2 class="column-title" id="termsHeading">Terms</h2>
+        <div class="terms" id="termsList" role="list"><div class="term" role="listitem" tabindex="0" data-term-id="t1" data-grabbed="false" data-placed="false" aria-grabbed="false">HTTP</div><div class="term" role="listitem" tabindex="0" data-term-id="t2" data-grabbed="false" data-placed="false" aria-grabbed="false">DOM</div><div class="term" role="listitem" tabindex="0" data-term-id="t3" data-grabbed="false" data-placed="false" aria-grabbed="false">ARIA</div><div class="term" role="listitem" tabindex="0" data-term-id="t4" data-grabbed="false" data-placed="false" aria-grabbed="false">CORS</div><div class="term" role="listitem" tabindex="0" data-term-id="t5" data-grabbed="false" data-placed="false" aria-grabbed="false">JWT</div><div class="term" role="listitem" tabindex="0" data-term-id="t6" data-grabbed="false" data-placed="false" aria-grabbed="false">CDN</div><div class="term" role="listitem" tabindex="0" data-term-id="t7" data-grabbed="false" data-placed="false" aria-grabbed="false">SQL</div><div class="term" role="listitem" tabindex="0" data-term-id="t8" data-grabbed="false" data-placed="false" aria-grabbed="false">Webhook</div></div>
+      </section>
+
+      <section aria-labelledby="targetsHeading">
+        <h2 class="column-title" id="targetsHeading">Descriptions</h2>
+        <div class="targets" id="targetsList"><div class="target-card"><div>Stateless protocol used to transfer web pages and resources. — Answer: <span class="blank-slot">____</span></div><div class="drop-zone" tabindex="0" data-target-id="t1" role="button" aria-label="Drop zone for: Stateless protocol used to transfer web pages and resources."><span>Drop term here</span></div></div><div class="target-card"><div>Tree representation of a document that scripts can query and update. — Answer: <span class="blank-slot">____</span></div><div class="drop-zone" tabindex="0" data-target-id="t2" role="button" aria-label="Drop zone for: Tree representation of a document that scripts can query and update."><span>Drop term here</span></div></div><div class="target-card"><div>Attributes that expose roles, states, and labels to assistive tech. — Answer: <span class="blank-slot">____</span></div><div class="drop-zone" tabindex="0" data-target-id="t3" role="button" aria-label="Drop zone for: Attributes that expose roles, states, and labels to assistive tech."><span>Drop term here</span></div></div><div class="target-card"><div>Browser mechanism controlling cross-origin requests from a script. — Answer: <span class="blank-slot">____</span></div><div class="drop-zone" tabindex="0" data-target-id="t4" role="button" aria-label="Drop zone for: Browser mechanism controlling cross-origin requests from a script."><span>Drop term here</span></div></div><div class="target-card"><div>Compact token format often used for stateless auth claims. — Answer: <span class="blank-slot">____</span></div><div class="drop-zone" tabindex="0" data-target-id="t5" role="button" aria-label="Drop zone for: Compact token format often used for stateless auth claims."><span>Drop term here</span></div></div><div class="target-card"><div>Distributed edge network that caches static assets closer to users. — Answer: <span class="blank-slot">____</span></div><div class="drop-zone" tabindex="0" data-target-id="t6" role="button" aria-label="Drop zone for: Distributed edge network that caches static assets closer to users."><span>Drop term here</span></div></div><div class="target-card"><div>Declarative language for querying relational tables. — Answer: <span class="blank-slot">____</span></div><div class="drop-zone" tabindex="0" data-target-id="t7" role="button" aria-label="Drop zone for: Declarative language for querying relational tables."><span>Drop term here</span></div></div><div class="target-card"><div>HTTP callback triggered when an event occurs in another service. — Answer: <span class="blank-slot">____</span></div><div class="drop-zone" tabindex="0" data-target-id="t8" role="button" aria-label="Drop zone for: HTTP callback triggered when an event occurs in another service."><span>Drop term here</span></div></div></div>
+      </section>
+    </div>
+
+    <div class="completion" id="completionBanner" role="status" aria-live="polite"></div>
+    <div class="sr-only" id="liveAnnouncer" aria-live="assertive">Drop spots hidden.</div>
+  </main>
+
+  <script id="activity-config" type="application/json">
+{
+  "teacherModeDefault": false,
+  "pointValue": 1,
+  "statementTemplate": "{{description}} — Answer: {{blank}}",
+  "items": [
+    {
+      "id": "t1",
+      "term": "HTTP",
+      "description": "Stateless protocol used to transfer web pages and resources."
+    },
+    {
+      "id": "t2",
+      "term": "DOM",
+      "description": "Tree representation of a document that scripts can query and update."
+    },
+    {
+      "id": "t3",
+      "term": "ARIA",
+      "description": "Attributes that expose roles, states, and labels to assistive tech."
+    },
+    {
+      "id": "t4",
+      "term": "CORS",
+      "description": "Browser mechanism controlling cross-origin requests from a script."
+    },
+    {
+      "id": "t5",
+      "term": "JWT",
+      "description": "Compact token format often used for stateless auth claims."
+    },
+    {
+      "id": "t6",
+      "term": "CDN",
+      "description": "Distributed edge network that caches static assets closer to users."
+    },
+    {
+      "id": "t7",
+      "term": "SQL",
+      "description": "Declarative language for querying relational tables."
+    },
+    {
+      "id": "t8",
+      "term": "Webhook",
+      "description": "HTTP callback triggered when an event occurs in another service."
+    }
+  ]
+}
+  </script>
+
+  <script>
+    const MODEL_ID = "cm_m01_drag_match";
+    const IS_STUDENT_ONLY_EXPORT = Boolean(window.__CM_M01_STUDENT_ONLY__);
+    const STORAGE_KEYS = {
+      CONFIG: `${MODEL_ID}_config_v1`,
+      RESULTS: `${MODEL_ID}_results_v1`,
+    };
+
+    const configScript = document.getElementById("activity-config");
+    const MASTER_DATA = Object.freeze(JSON.parse(configScript.textContent));
+
+    function validateConfig(cfg) {
+      if (!cfg || typeof cfg !== "object") return { valid: false, error: "Invalid JSON root." };
+      if (!Array.isArray(cfg.items) || cfg.items.length < 1) {
+        return { valid: false, error: "Config must include an items array." };
+      }
+      const ok = cfg.items.every(
+        (it) => it && typeof it.term === "string" && it.term.trim() && typeof it.description === "string" && it.description.trim()
+      );
+      if (!ok) return { valid: false, error: "Each item requires non-empty term and description." };
+      return { valid: true };
+    }
+
+    function loadInitialConfig() {
+      if (IS_STUDENT_ONLY_EXPORT) {
+        const embedded = document.getElementById("cm-m01-embedded-data");
+        if (embedded) {
+          try {
+            const parsed = JSON.parse(embedded.textContent);
+            if (validateConfig(parsed).valid) return parsed;
+          } catch (_) {}
+        }
+        return structuredClone(MASTER_DATA);
+      }
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.CONFIG);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (validateConfig(parsed).valid) return parsed;
+        }
+      } catch (_) {}
+      return structuredClone(MASTER_DATA);
+    }
+
+    const initialConfig = loadInitialConfig();
+
+    const state = {
+      config: structuredClone(initialConfig),
+      draftItems: structuredClone(initialConfig.items),
+      placements: {},
+      grabbedTermId: null,
+      showSpots: false,
+      teacherOpen: false,
+      hotkeyIndex: 0
+    };
+
+    const drag = {
+      active: false,
+      pointerId: null,
+      termId: null,
+      sourceEl: null,
+      ghostEl: null,
+      offsetX: 0,
+      offsetY: 0,
+      hoveredZone: null
+    };
+
+    const termsList = document.getElementById("termsList");
+    const targetsList = document.getElementById("targetsList");
+    const scoreDisplay = document.getElementById("scoreDisplay");
+    const completionBanner = document.getElementById("completionBanner");
+    const liveAnnouncer = document.getElementById("liveAnnouncer");
+    const spotsBtn = document.getElementById("spotsBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const teacherToggleBtn = document.getElementById("teacherToggleBtn");
+    const teacherPanel = document.getElementById("teacherPanel");
+    const statementTemplateInput = document.getElementById("statementTemplateInput");
+    const pointValueInput = document.getElementById("pointValueInput");
+    const pairRows = document.getElementById("pairRows");
+    const addPairBtn = document.getElementById("addPairBtn");
+    const addBlankBtn = document.getElementById("addBlankBtn");
+    const applyPreviewBtn = document.getElementById("applyPreviewBtn");
+    const exportHtmlBtn = document.getElementById("exportHtmlBtn");
+    const exportJsonBtn = document.getElementById("exportJsonBtn");
+    const importJsonInput = document.getElementById("importJsonInput");
+    const resetMasterBtn = document.getElementById("resetMasterBtn");
+    const teacherStatus = document.getElementById("teacherStatus");
+    const toggleHelpBtn = document.getElementById("toggleHelpBtn");
+    const hotkeyList = document.getElementById("hotkeyList");
+
+    function setTeacherMessage(msg, isError = false) {
+      if (!teacherStatus) return;
+      teacherStatus.textContent = msg;
+      teacherStatus.classList.toggle("teacher-error", isError);
+    }
+
+    function nextItemId() {
+      const existing = new Set([
+        ...state.config.items.map(i => i.id),
+        ...state.draftItems.map(i => i.id)
+      ]);
+      let n = state.draftItems.length + 1;
+      while (existing.has(`t${n}`)) n += 1;
+      return `t${n}`;
+    }
+
+    function renderPairRows() {
+      if (!pairRows) return;
+      pairRows.innerHTML = "";
+      state.draftItems.forEach((item, index) => {
+        const row = document.createElement("div");
+        row.className = "pair-row";
+
+        const termInput = document.createElement("input");
+        termInput.type = "text";
+        termInput.placeholder = `Term ${index + 1}`;
+        termInput.setAttribute("aria-label", `Term ${index + 1}`);
+        termInput.value = item.term;
+        termInput.addEventListener("input", () => { item.term = termInput.value; });
+
+        const descInput = document.createElement("input");
+        descInput.type = "text";
+        descInput.placeholder = `Description ${index + 1}`;
+        descInput.setAttribute("aria-label", `Description ${index + 1}`);
+        descInput.value = item.description;
+        descInput.addEventListener("input", () => { item.description = descInput.value; });
+
+        const deleteBtn = document.createElement("button");
+        deleteBtn.type = "button";
+        deleteBtn.className = "danger";
+        deleteBtn.textContent = "Delete";
+        deleteBtn.disabled = state.draftItems.length <= 1;
+        deleteBtn.addEventListener("click", () => {
+          if (state.draftItems.length <= 1) return;
+          state.draftItems.splice(index, 1);
+          renderPairRows();
+          setTeacherMessage("Pair removed from draft. Click Apply to Preview to update the board.");
+        });
+
+        row.append(termInput, descInput, deleteBtn);
+        pairRows.appendChild(row);
+      });
+    }
+
+    function syncTeacherInputs() {
+      if (IS_STUDENT_ONLY_EXPORT) return;
+      if (statementTemplateInput) statementTemplateInput.value = state.config.statementTemplate;
+      if (pointValueInput) pointValueInput.value = state.config.pointValue;
+      state.draftItems = structuredClone(state.config.items);
+      renderPairRows();
+    }
+
+    function collectValidatedDraftConfig() {
+      const cleaned = state.draftItems
+        .map(item => ({
+          id: item.id,
+          term: item.term.trim(),
+          description: item.description.trim()
+        }))
+        .filter(item => item.term.length > 0 && item.description.length > 0);
+
+      if (!cleaned.length) {
+        return { error: "Add at least one pair with both a term and a description." };
+      }
+
+      return {
+        config: {
+          teacherModeDefault: false,
+          pointValue: Math.max(1, parseInt(pointValueInput?.value, 10) || 1),
+          statementTemplate: (statementTemplateInput?.value || "{{description}}").trim() || "{{description}}",
+          items: cleaned
+        }
+      };
+    }
+
+    function announce(text) {
+      liveAnnouncer.textContent = "";
+      requestAnimationFrame(() => { liveAnnouncer.textContent = text; });
+    }
+
+    function placedTermIds() {
+      return new Set(Object.values(state.placements));
+    }
+
+    function assignTerm(termId, targetId) {
+      for (const [existingTarget, existingTerm] of Object.entries(state.placements)) {
+        if (existingTerm === termId) delete state.placements[existingTarget];
+      }
+      state.placements[targetId] = termId;
+      state.grabbedTermId = null;
+      render();
+      const term = state.config.items.find(x => x.id === termId);
+      const target = state.config.items.find(x => x.id === targetId);
+      if (term && target) announce(`${term.term} placed on ${target.description}`);
+    }
+
+    function clearTarget(targetId) {
+      delete state.placements[targetId];
+      render();
+      announce("Cleared selection.");
+    }
+
+    function computeScore() {
+      const totalItems = state.config.items.length;
+      const pointValue = Math.max(1, Number(state.config.pointValue) || 1);
+      const placedCount = Object.keys(state.placements).length;
+      let correctItems = 0;
+      for (const [targetId, termId] of Object.entries(state.placements)) {
+        if (targetId === termId) correctItems += 1;
+      }
+      return { score: correctItems * pointValue, maxScore: totalItems * pointValue, correctItems, placedCount, totalItems };
+    }
+
+    function buildStatementElement(target, placedTerm) {
+      const container = document.createElement("div");
+      const template = state.config.statementTemplate || "{{description}}";
+      const parts = template.split(/(\{\{blank\}\}|\{\{description\}\}|\{\{term\}\})/g);
+
+      for (const part of parts) {
+        if (part === "{{description}}") container.append(target.description);
+        else if (part === "{{term}}") container.append(target.term);
+        else if (part === "{{blank}}") {
+          const slot = document.createElement("span");
+          slot.className = "blank-slot" + (placedTerm ? " filled" : "");
+          slot.textContent = placedTerm ? placedTerm.term : "____";
+          container.append(slot);
+        } else if (part) container.append(part);
+      }
+      return container;
+    }
+
+    function updateGhostPosition(clientX, clientY) {
+      if (!drag.ghostEl) return;
+      drag.ghostEl.style.transform = `translate3d(${clientX - drag.offsetX}px, ${clientY - drag.offsetY}px, 0)`;
+    }
+
+    function findDropZoneAt(clientX, clientY) {
+      const el = document.elementFromPoint(clientX, clientY);
+      return el ? el.closest(".drop-zone") : null;
+    }
+
+    function setHoveredZone(zone) {
+      if (drag.hoveredZone === zone) return;
+      if (drag.hoveredZone) drag.hoveredZone.classList.remove("is-over");
+      drag.hoveredZone = zone;
+      if (drag.hoveredZone) drag.hoveredZone.classList.add("is-over");
+    }
+
+    function endPointerDrag(shouldDrop, clientX, clientY) {
+      if (!drag.active) return;
+      const targetZone = shouldDrop ? findDropZoneAt(clientX, clientY) : null;
+      const termId = drag.termId;
+
+      if (drag.ghostEl) { drag.ghostEl.remove(); drag.ghostEl = null; }
+      if (drag.sourceEl) {
+        drag.sourceEl.classList.remove("is-dragging-source");
+        if (drag.pointerId !== null && drag.sourceEl.hasPointerCapture(drag.pointerId)) {
+          drag.sourceEl.releasePointerCapture(drag.pointerId);
+        }
+      }
+
+      setHoveredZone(null);
+      drag.active = false;
+      drag.pointerId = null;
+      drag.termId = null;
+      drag.sourceEl = null;
+
+      if (targetZone && termId) assignTerm(termId, targetZone.dataset.targetId);
+    }
+
+    function handlePointerDown(e, item, termEl) {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      if (drag.active) return;
+      e.preventDefault();
+      termEl.setPointerCapture(e.pointerId);
+
+      const rect = termEl.getBoundingClientRect();
+      const ghost = document.createElement("div");
+      ghost.className = "drag-ghost";
+      ghost.textContent = item.term;
+      ghost.style.width = `${rect.width}px`;
+      document.body.appendChild(ghost);
+
+      drag.active = true;
+      drag.pointerId = e.pointerId;
+      drag.termId = item.id;
+      drag.sourceEl = termEl;
+      drag.ghostEl = ghost;
+      drag.offsetX = e.clientX - rect.left;
+      drag.offsetY = e.clientY - rect.top;
+
+      termEl.classList.add("is-dragging-source");
+      updateGhostPosition(e.clientX, e.clientY);
+      setHoveredZone(findDropZoneAt(e.clientX, e.clientY));
+    }
+
+    function handlePointerMove(e) {
+      if (!drag.active || e.pointerId !== drag.pointerId) return;
+      e.preventDefault();
+      updateGhostPosition(e.clientX, e.clientY);
+      setHoveredZone(findDropZoneAt(e.clientX, e.clientY));
+    }
+
+    function handlePointerUp(e) {
+      if (!drag.active || e.pointerId !== drag.pointerId) return;
+      endPointerDrag(true, e.clientX, e.clientY);
+    }
+
+    function handlePointerCancel(e) {
+      if (!drag.active || e.pointerId !== drag.pointerId) return;
+      endPointerDrag(false, 0, 0);
+    }
+
+    function render() {
+      const used = placedTermIds();
+      termsList.innerHTML = "";
+      targetsList.innerHTML = "";
+
+      for (const item of state.config.items) {
+        const termEl = document.createElement("div");
+        termEl.className = "term";
+        termEl.role = "listitem";
+        termEl.tabIndex = 0;
+        termEl.textContent = item.term;
+        termEl.dataset.termId = item.id;
+        termEl.dataset.grabbed = String(state.grabbedTermId === item.id);
+        termEl.dataset.placed = String(used.has(item.id));
+        termEl.setAttribute("aria-grabbed", String(state.grabbedTermId === item.id));
+
+        termEl.addEventListener("pointerdown", (e) => handlePointerDown(e, item, termEl));
+        termEl.addEventListener("pointermove", handlePointerMove);
+        termEl.addEventListener("pointerup", handlePointerUp);
+        termEl.addEventListener("pointercancel", handlePointerCancel);
+
+        termEl.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            state.grabbedTermId = state.grabbedTermId === item.id ? null : item.id;
+            render();
+          } else if (e.key === "Escape" && state.grabbedTermId) {
+            state.grabbedTermId = null;
+            render();
+          }
+        });
+
+        termsList.appendChild(termEl);
+      }
+
+      for (const target of state.config.items) {
+        const card = document.createElement("div");
+        card.className = "target-card";
+
+        const placedId = state.placements[target.id];
+        const placedItem = placedId ? state.config.items.find(x => x.id === placedId) : null;
+        const desc = buildStatementElement(target, placedItem);
+
+        const zone = document.createElement("div");
+        zone.className = "drop-zone";
+        zone.tabIndex = 0;
+        zone.dataset.targetId = target.id;
+        zone.setAttribute("role", "button");
+        zone.setAttribute("aria-label", `Drop zone for: ${target.description}`);
+
+        if (placedItem) {
+          const label = document.createElement("span");
+          label.textContent = placedItem.term;
+          zone.appendChild(label);
+
+          const clearBtn = document.createElement("button");
+          clearBtn.type = "button";
+          clearBtn.className = "clear-btn";
+          clearBtn.textContent = "Remove";
+          clearBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            clearTarget(target.id);
+          });
+          zone.appendChild(clearBtn);
+
+          zone.classList.add(placedId === target.id ? "is-correct" : "is-incorrect");
+        } else {
+          const placeholder = document.createElement("span");
+          placeholder.textContent = "Drop term here";
+          zone.appendChild(placeholder);
+        }
+
+        zone.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            if (state.grabbedTermId) assignTerm(state.grabbedTermId, target.id);
+            else if (placedId) clearTarget(target.id);
+          }
+        });
+
+        card.append(desc, zone);
+        targetsList.appendChild(card);
+      }
+
+      document.getElementById("m01App").classList.toggle("show-spots", state.showSpots);
+
+      const { score, maxScore, placedCount, totalItems } = computeScore();
+      scoreDisplay.textContent = `${score} / ${maxScore}`;
+
+      if (placedCount === totalItems) {
+        completionBanner.textContent = `Your score is ${score} out of ${maxScore}. Activity is completed.`;
+        completionBanner.classList.add("visible");
+        if (!IS_STUDENT_ONLY_EXPORT) {
+          try {
+            const hist = JSON.parse(localStorage.getItem(STORAGE_KEYS.RESULTS) || "[]");
+            hist.unshift({ timestamp: new Date().toISOString(), score, maxScore });
+            localStorage.setItem(STORAGE_KEYS.RESULTS, JSON.stringify(hist.slice(0, 100)));
+          } catch (_) {}
+        }
+      } else {
+        completionBanner.classList.remove("visible");
+      }
+    }
+
+    function exportStudentOnlyHtml() {
+      const result = collectValidatedDraftConfig();
+      const exportConfig = result.error ? state.config : result.config;
+
+      const clone = document.documentElement.cloneNode(true);
+      clone.querySelectorAll('[data-teacher-only="true"]').forEach((el) => el.remove());
+
+      const cloneConfig = clone.querySelector("#activity-config");
+      if (cloneConfig) {
+        cloneConfig.textContent = "\n" + JSON.stringify(exportConfig, null, 2) + "\n  ";
+      }
+
+      const headClone = clone.querySelector("head");
+      const dataScript = document.createElement("script");
+      dataScript.type = "application/json";
+      dataScript.id = "cm-m01-embedded-data";
+      dataScript.textContent = JSON.stringify(exportConfig).replace(/</g, "\\u003c");
+
+      const flagScript = document.createElement("script");
+      flagScript.textContent = "window.__CM_M01_STUDENT_ONLY__ = true;";
+
+      headClone.appendChild(dataScript);
+      headClone.appendChild(flagScript);
+
+      const htmlOutput = "<!DOCTYPE html>\n" + clone.outerHTML;
+      const blob = new Blob([htmlOutput], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${MODEL_ID}-student.html`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      setTeacherMessage("Exported Student-Only HTML (Teacher Mode removed).");
+    }
+
+    if (!IS_STUDENT_ONLY_EXPORT) {
+      teacherToggleBtn?.addEventListener("click", () => {
+        state.teacherOpen = !state.teacherOpen;
+        teacherPanel.classList.toggle("open", state.teacherOpen);
+        teacherToggleBtn.classList.toggle("active-toggle", state.teacherOpen);
+        teacherToggleBtn.setAttribute("aria-expanded", String(state.teacherOpen));
+        teacherToggleBtn.textContent = state.teacherOpen ? "Teacher Mode: On" : "Teacher Mode: Off";
+        if (state.teacherOpen) syncTeacherInputs();
+      });
+
+      addPairBtn?.addEventListener("click", () => {
+        state.draftItems.push({ id: nextItemId(), term: "", description: "" });
+        renderPairRows();
+        setTeacherMessage("Added a new pair row.");
+      });
+
+      addBlankBtn?.addEventListener("click", () => {
+        const el = statementTemplateInput;
+        if (!el) return;
+        const token = "{{blank}}";
+        const start = el.selectionStart ?? el.value.length;
+        const end = el.selectionEnd ?? el.value.length;
+        el.value = el.value.slice(0, start) + token + el.value.slice(end);
+        el.focus();
+        setTeacherMessage("Inserted {{blank}} placeholder.");
+      });
+
+      applyPreviewBtn?.addEventListener("click", () => {
+        const result = collectValidatedDraftConfig();
+        if (result.error) { setTeacherMessage(result.error, true); return; }
+        state.config = result.config;
+        state.draftItems = structuredClone(result.config.items);
+        const validIds = new Set(result.config.items.map(i => i.id));
+        state.placements = Object.fromEntries(
+          Object.entries(state.placements).filter(([t, m]) => validIds.has(t) && validIds.has(m))
+        );
+        state.grabbedTermId = null;
+        configScript.textContent = JSON.stringify(state.config, null, 2);
+        try { localStorage.setItem(STORAGE_KEYS.CONFIG, JSON.stringify(state.config)); } catch (_) {}
+        renderPairRows();
+        render();
+        setTeacherMessage(`Preview updated (${result.config.items.length} pairs).`);
+      });
+
+      exportHtmlBtn?.addEventListener("click", exportStudentOnlyHtml);
+
+      exportJsonBtn?.addEventListener("click", () => {
+        const res = collectValidatedDraftConfig();
+        const payload = JSON.stringify(res.error ? state.config : res.config, null, 2);
+        const blob = new Blob([payload], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `${MODEL_ID}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        setTeacherMessage("JSON exported.");
+      });
+
+      importJsonInput?.addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            const check = validateConfig(parsed);
+            if (!check.valid) throw new Error(check.error);
+            state.config = structuredClone(parsed);
+            state.placements = {};
+            state.grabbedTermId = null;
+            try { localStorage.setItem(STORAGE_KEYS.CONFIG, JSON.stringify(state.config)); } catch (_) {}
+            syncTeacherInputs();
+            render();
+            setTeacherMessage(`Imported ${state.config.items.length} pairs.`);
+          } catch (err) {
+            setTeacherMessage(err.message || "Invalid JSON file.", true);
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = "";
+      });
+
+      resetMasterBtn?.addEventListener("click", () => {
+        state.config = structuredClone(MASTER_DATA);
+        state.placements = {};
+        state.grabbedTermId = null;
+        try { localStorage.removeItem(STORAGE_KEYS.CONFIG); } catch (_) {}
+        syncTeacherInputs();
+        render();
+        setTeacherMessage("Reset to Master pairs.");
+      });
+    } else {
+      document.querySelectorAll('[data-teacher-only="true"]').forEach((el) => el.remove());
+    }
+
+    spotsBtn.addEventListener("click", () => {
+      state.showSpots = !state.showSpots;
+      spotsBtn.setAttribute("aria-pressed", String(state.showSpots));
+      render();
+      announce(state.showSpots ? "Drop spots highlighted." : "Drop spots hidden.");
+    });
+
+    resetBtn.addEventListener("click", () => {
+      state.placements = {};
+      state.grabbedTermId = null;
+      state.showSpots = false;
+      spotsBtn.setAttribute("aria-pressed", "false");
+      render();
+      announce("Activity restarted.");
+    });
+
+    toggleHelpBtn.addEventListener("click", () => {
+      const hidden = hotkeyList.hasAttribute("hidden");
+      if (hidden) {
+        hotkeyList.removeAttribute("hidden");
+        toggleHelpBtn.textContent = "Hide keys";
+        toggleHelpBtn.setAttribute("aria-expanded", "true");
+      } else {
+        hotkeyList.setAttribute("hidden", "");
+        toggleHelpBtn.textContent = "Show keys";
+        toggleHelpBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Tab") {
+        const chips = [...hotkeyList.querySelectorAll(".hotkey-chip")];
+        if (!chips.length) return;
+        state.hotkeyIndex = (state.hotkeyIndex + 1) % chips.length;
+        chips.forEach((chip, idx) => {
+          chip.setAttribute("aria-current", idx === state.hotkeyIndex ? "true" : "false");
+        });
+      }
+    });
+
+    syncTeacherInputs();
+    render();
+  </script>
+
+</body></html>

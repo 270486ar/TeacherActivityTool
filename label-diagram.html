@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#1746a2" />
+  <title>ClassMiss.in | Interactive Labeling Activity</title>
+  <style>
+    :root {
+      --blue: #1746a2;
+      --blue2: #2563eb;
+      --pale: #eef4ff;
+      --bg: #f4f7fc;
+      --card: #ffffff;
+      --ink: #17233b;
+      --muted: #64748b;
+      --line: #d9e2f2;
+      --pin: #8b1e1e;
+      --ok: #16834a;
+      --ok-bg: #edfff4;
+      --err: #c83232;
+      --err-bg: #fff0f0;
+      --radius: 14px;
+      --shadow: 0 12px 32px rgba(23, 70, 162, 0.10);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    .topbar {
+      background: var(--blue);
+      color: #fff;
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 3px 14px rgba(16, 45, 102, 0.22);
+    }
+
+    .brand {
+      font-weight: 850;
+      letter-spacing: 0.3px;
+      font-size: 20px;
+      line-height: 1.15;
+    }
+
+    .brand small {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      opacity: 0.88;
+      letter-spacing: 1.4px;
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 22px auto 40px;
+      padding: 0 16px;
+    }
+
+    header.page-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .eyebrow {
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    h1 { font-size: clamp(22px, 3vw, 28px); margin: 0; }
+    .subtitle { margin: 4px 0 0; color: var(--muted); font-size: 0.95rem; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+    }
+
+    .btn {
+      border: 1px solid var(--line);
+      background: var(--card);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 40px;
+    }
+
+    .btn:hover { background: var(--pale); border-color: #b7cef7; }
+    .btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .btn.primary:hover { background: #103982; }
+
+    .activity-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px 20px 24px;
+      border: 1px solid var(--line);
+    }
+
+    .status-bar {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .score {
+      grid-column: 1;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--blue);
+      background: var(--pale);
+      border: 1px solid #c8d8fa;
+      padding: 6px 14px;
+      border-radius: 99px;
+      width: max-content;
+    }
+
+    .status-msg {
+      grid-column: 2;
+      text-align: center;
+      min-height: 1.4em;
+      font-weight: 700;
+      color: var(--ok);
+      padding: 6px 12px;
+      border-radius: 8px;
+    }
+
+    .status-msg.alert-wrong {
+      color: var(--err);
+      background: var(--err-bg);
+      border: 1px solid #ffc9c9;
+    }
+
+    .status-msg.alert-right {
+      color: var(--ok);
+      background: var(--ok-bg);
+      border: 1px solid #b2f2bb;
+    }
+
+    .actions {
+      grid-column: 3;
+      justify-self: end;
+      display: flex;
+      gap: 8px;
+    }
+
+    .progress-wrap {
+      margin-bottom: 16px;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e6ecf5;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--blue2), var(--ok));
+      border-radius: 99px;
+      transition: width 0.25s ease;
+    }
+
+    .board {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .board { grid-template-columns: 1fr; }
+      .status-bar { grid-template-columns: 1fr; text-align: center; }
+      .score, .status-msg, .actions { grid-column: 1; justify-self: center; }
+    }
+
+    .bank {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 260px;
+      padding: 12px;
+      border: 1.5px dashed var(--line);
+      border-radius: 12px;
+      background: #f8faff;
+    }
+
+    .bank-title {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--blue);
+      font-weight: 800;
+    }
+
+    .chip {
+      background: #ffffff;
+      border: 2px solid #94a3b8;
+      color: var(--ink);
+      border-radius: 9px;
+      padding: 9px 12px;
+      text-align: center;
+      font-weight: 700;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+      position: relative;
+      z-index: 5;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .chip:focus-visible { outline: 3px solid var(--blue2); outline-offset: 2px; }
+    .chip[aria-selected="true"] {
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.30);
+      transform: translateY(-1px);
+    }
+    .chip.dragging { position: fixed; z-index: 1000; pointer-events: none; cursor: grabbing; }
+    .chip.locked { cursor: default; opacity: 0.98; }
+
+    .stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      min-height: 360px;
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+
+    .stage img.diagram-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      pointer-events: none;
+    }
+
+    .stage svg.overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .slot {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      min-width: 128px;
+      min-height: 46px;
+      border: 2.5px solid var(--slot-color, #323f4b);
+      border-radius: 10px;
+      background: var(--slot-bg, rgba(255, 255, 255, 0.96));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 10px;
+      z-index: 4;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .slot-swatch {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--slot-badge, var(--ink));
+      pointer-events: none;
+    }
+
+    .slot-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--slot-color, #323f4b);
+      flex: 0 0 auto;
+    }
+
+    .slot.over {
+      border-style: solid;
+      border-color: var(--blue2);
+      background: #e8f0ff;
+      transform: translate(-50%, -50%) scale(1.04);
+    }
+
+    .slot.correct {
+      border-style: solid;
+      border-color: var(--ok) !important;
+      background: var(--ok-bg) !important;
+      color: var(--ok);
+    }
+
+    .slot.incorrect {
+      border-style: solid;
+      border-color: var(--err) !important;
+      background: var(--err-bg) !important;
+      animation: shake 0.35s ease;
+    }
+
+    .slot.locked { cursor: default; }
+    .slot .chip { width: 100%; border: none; box-shadow: none; background: transparent; padding: 6px 8px; }
+
+    @keyframes shake {
+      0%, 100% { transform: translate(-50%, -50%); }
+      25% { transform: translate(calc(-50% - 7px), -50%); }
+      50% { transform: translate(calc(-50% + 7px), -50%); }
+      75% { transform: translate(calc(-50% - 4px), -50%); }
+    }
+
+    .footer {
+      text-align: center;
+      color: #8a97aa;
+      font-size: 12px;
+      padding: 20px 12px 0;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">ClassMiss.in <small>EDTECH SOLUTIONS</small></div>
+  </header>
+
+  <div class="wrap">
+    <header class="page-head">
+      <div>
+        <div class="eyebrow">Interactive Practice Activity</div>
+        <h1 id="activityHeading">Labeling Activity</h1>
+        <p class="subtitle">Labels in the bank are neutral white so you cannot guess by color. Drag each label into its matching box bar (A, B, C…) on the diagram.</p>
+      </div>
+      <div class="toolbar">
+        <button type="button" class="btn" id="helpBtn" aria-expanded="false" aria-controls="helpBox">? Help</button>
+      </div>
+    </header>
+
+    <div id="helpBox" class="activity-card" hidden style="margin-bottom:14px;">
+      <strong>How to practice:</strong> Drag a label to any answer box bar. If it is <strong>right</strong>, it locks in green and updates your progress bar. If it is <strong>wrong</strong>, you will get an alert and the label goes back to the Labels bar so you can try again.
+    </div>
+
+    <main class="activity-card">
+      <div class="status-bar">
+        <div class="score" id="scoreDisplay" aria-live="polite">0 / 5</div>
+        <div class="status-msg" id="statusMsg" role="status" aria-live="polite">Drag a label to its matching spot!</div>
+        <div class="actions">
+          <button type="button" class="btn primary" id="resetBtn" title="Restart activity">↻ Restart</button>
+        </div>
+      </div>
+
+      <div class="progress-wrap" aria-label="Practice progress">
+        <div class="progress-label">
+          <span>Correct matches</span>
+          <span id="progressPercent">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="board">
+        <aside class="bank" id="labelBank" aria-label="Label bank">
+          <div class="bank-title">Labels</div>
+        </aside>
+
+        <div class="stage" id="stage" aria-label="Diagram labeling stage">
+          <img id="diagramImage" class="diagram-img" alt="Diagram to label" />
+          <svg class="overlay" id="leaderLines" viewBox="0 0 1000 562" preserveAspectRatio="none" aria-hidden="true"></svg>
+        </div>
+      </div>
+    </main>
+
+    <div class="footer">ClassMiss.in · Learn, practise and assess</div>
+  </div>
+
+  <script>
+    const FALLBACK_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 562">
+        <path d="M250,335 C225,245 295,155 425,150 C470,148 505,155 535,165 C625,150 725,195 755,285 C775,345 750,405 700,425 C655,445 615,435 585,425 C555,465 495,470 465,435 C415,448 345,425 315,395 C280,388 258,365 250,335 Z" fill="#f7f7f7" stroke="#222" stroke-width="4"/>
+        <path d="M425,150 C465,205 495,275 510,340 L585,425 C635,395 695,365 755,285" fill="none" stroke="#222" stroke-width="3" stroke-dasharray="8 6"/>
+        <path d="M315,395 C385,360 455,340 535,340" fill="none" stroke="#222" stroke-width="3"/>
+        <ellipse cx="645" cy="405" rx="85" ry="48" fill="#e9ecef" stroke="#222" stroke-width="3"/>
+        <path d="M515,430 L548,515 L592,505 L568,432 Z" fill="#dee2e6" stroke="#222" stroke-width="3"/>
+      </svg>
+    `);
+
+    const SLOT_COLORS = [
+      { border: "#2563eb", bg: "#dbeafe", badge: "#1d4ed8" },
+      { border: "#7c3aed", bg: "#ede9fe", badge: "#6d28d9" },
+      { border: "#d97706", bg: "#fef3c7", badge: "#b45309" },
+      { border: "#0891b2", bg: "#cffafe", badge: "#0e7490" },
+      { border: "#e11d48", bg: "#ffe4e6", badge: "#be123c" },
+      { border: "#0d9488", bg: "#ccfbf1", badge: "#0f766e" },
+      { border: "#ea580c", bg: "#ffedd5", badge: "#c2410c" },
+      { border: "#4f46e5", bg: "#e0e7ff", badge: "#4338ca" }
+    ];
+
+    const config = {
+      title: "Labeling Activity",
+      imageSrc: FALLBACK_SVG,
+      items: [
+        { id: "frontal", label: "Frontal Lobe", slotX: 25, slotY: 26, anchorX: 43, anchorY: 52 },
+        { id: "parietal", label: "Parietal Lobe", slotX: 74, slotY: 25, anchorX: 58, anchorY: 46 },
+        { id: "occipital", label: "Occipital Lobe", slotX: 85, slotY: 52, anchorX: 71, anchorY: 61 },
+        { id: "temporal", label: "Temporal Lobe", slotX: 25, slotY: 76, anchorX: 48, anchorY: 68 },
+        { id: "cerebellum", label: "Cerebellum", slotX: 80, slotY: 76, anchorX: 66, anchorY: 73 }
+      ]
+    };
+
+    const state = {
+      placements: {},
+      lockedSlots: {},
+      selectedChipId: null,
+      flashWrongSlot: null
+    };
+
+    const stage = document.getElementById("stage");
+    const bank = document.getElementById("labelBank");
+    const svgLines = document.getElementById("leaderLines");
+    const diagramImage = document.getElementById("diagramImage");
+    const scoreDisplay = document.getElementById("scoreDisplay");
+    const statusMsg = document.getElementById("statusMsg");
+    const activityHeading = document.getElementById("activityHeading");
+    const progressFill = document.getElementById("progressFill");
+    const progressPercent = document.getElementById("progressPercent");
+
+    function setStatus(text, type = "") {
+      statusMsg.textContent = text;
+      statusMsg.className = "status-msg" + (type ? ` alert-${type}` : "");
+    }
+
+    function getColor(idx) {
+      return SLOT_COLORS[idx % SLOT_COLORS.length];
+    }
+
+    function renderAll() {
+      document.title = `ClassMiss.in | ${config.title}`;
+      activityHeading.textContent = config.title;
+      diagramImage.src = config.imageSrc || FALLBACK_SVG;
+
+      bank.querySelectorAll(".chip").forEach((el) => el.remove());
+      stage.querySelectorAll(".slot").forEach((el) => el.remove());
+      svgLines.innerHTML = "";
+
+      const placedIds = new Set(Object.values(state.placements));
+
+      config.items.forEach((item, idx) => {
+        const col = getColor(idx);
+        const slot = document.createElement("div");
+        slot.className = "slot";
+        slot.style.setProperty("--slot-color", col.border);
+        slot.style.setProperty("--slot-bg", col.bg);
+        slot.style.setProperty("--slot-badge", col.badge);
+        if (state.lockedSlots[item.id]) slot.classList.add("locked", "correct");
+        if (state.flashWrongSlot === item.id) slot.classList.add("incorrect");
+        slot.dataset.slotId = item.id;
+        slot.style.left = item.slotX + "%";
+        slot.style.top = item.slotY + "%";
+        slot.tabIndex = 0;
+        slot.setAttribute("role", "button");
+        slot.setAttribute("aria-label", `Answer box ${String.fromCharCode(65 + idx)}`);
+
+        const placedChipId = Object.keys(state.placements).find((k) => state.placements[k] === item.id);
+        if (placedChipId) {
+          const placedItem = config.items.find((x) => x.id === placedChipId);
+          if (placedItem) {
+            slot.appendChild(createChip(placedItem, true, item.id, idx));
+          }
+        } else {
+          const swatch = document.createElement("span");
+          swatch.className = "slot-swatch";
+          swatch.innerHTML = `<span class="slot-dot"></span>${String.fromCharCode(65 + idx)}`;
+          slot.appendChild(swatch);
+        }
+
+        slot.addEventListener("click", () => {
+          if (state.lockedSlots[item.id]) return;
+          if (state.selectedChipId) {
+            attemptPlace(state.selectedChipId, item.id);
+          }
+        });
+
+        slot.addEventListener("keydown", (e) => {
+          if (e.key !== "Enter" && e.key !== " ") return;
+          if (state.lockedSlots[item.id]) return;
+          if (state.selectedChipId) {
+            e.preventDefault();
+            attemptPlace(state.selectedChipId, item.id);
+          }
+        });
+
+        stage.appendChild(slot);
+
+        const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        line.setAttribute("x1", item.slotX * 10);
+        line.setAttribute("y1", item.slotY * 5.62);
+        line.setAttribute("x2", item.anchorX * 10);
+        line.setAttribute("y2", item.anchorY * 5.62);
+        line.setAttribute("stroke", state.lockedSlots[item.id] ? "#16834a" : col.border);
+        line.setAttribute("stroke-width", "3");
+        svgLines.appendChild(line);
+
+        const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        dot.setAttribute("cx", item.anchorX * 10);
+        dot.setAttribute("cy", item.anchorY * 5.62);
+        dot.setAttribute("r", "7");
+        dot.setAttribute("fill", state.lockedSlots[item.id] ? "#16834a" : col.border);
+        svgLines.appendChild(dot);
+
+        if (!placedIds.has(item.id)) {
+          bank.appendChild(createChip(item, false, null, idx));
+        }
+      });
+
+      updateProgress();
+    }
+
+    function createChip(item, isPlaced, parentSlotId, idx) {
+      const chip = document.createElement("div");
+      chip.className = "chip";
+      const locked = isPlaced && parentSlotId && state.lockedSlots[parentSlotId];
+      if (locked) chip.classList.add("locked");
+      chip.textContent = item.label;
+      chip.tabIndex = 0;
+      chip.dataset.chipId = item.id;
+      chip.setAttribute("aria-selected", String(state.selectedChipId === item.id));
+
+      chip.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (locked) return;
+        state.selectedChipId = state.selectedChipId === item.id ? null : item.id;
+        renderAll();
+      });
+
+      chip.addEventListener("keydown", (e) => {
+        if (e.key !== "Enter" && e.key !== " ") return;
+        e.preventDefault();
+        if (locked) return;
+        state.selectedChipId = state.selectedChipId === item.id ? null : item.id;
+        renderAll();
+      });
+
+      chip.addEventListener("pointerdown", (e) => {
+        if (locked) return;
+        if (e.button !== 0 && e.pointerType === "mouse") return;
+        startPointerDrag(e, item, chip);
+      });
+
+      return chip;
+    }
+
+    function startPointerDrag(e, item, sourceChip) {
+      const rect = sourceChip.getBoundingClientRect();
+      const ghost = sourceChip.cloneNode(true);
+      ghost.classList.add("dragging");
+      ghost.style.width = rect.width + "px";
+      ghost.style.left = rect.left + "px";
+      ghost.style.top = rect.top + "px";
+      document.body.appendChild(ghost);
+
+      const offsetX = e.clientX - rect.left;
+      const offsetY = e.clientY - rect.top;
+
+      const onMove = (ev) => {
+        ghost.style.left = (ev.clientX - offsetX) + "px";
+        ghost.style.top = (ev.clientY - offsetY) + "px";
+        stage.querySelectorAll(".slot").forEach((slot) => {
+          const slotId = slot.dataset.slotId;
+          const r = slot.getBoundingClientRect();
+          const hit = !state.lockedSlots[slotId] &&
+            ev.clientX >= r.left && ev.clientX <= r.right &&
+            ev.clientY >= r.top && ev.clientY <= r.bottom;
+          slot.classList.toggle("over", hit);
+        });
+      };
+
+      const onUp = (ev) => {
+        document.removeEventListener("pointermove", onMove);
+        document.removeEventListener("pointerup", onUp);
+        ghost.remove();
+
+        let droppedSlot = null;
+        stage.querySelectorAll(".slot").forEach((slot) => {
+          slot.classList.remove("over");
+          const r = slot.getBoundingClientRect();
+          if (ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom) {
+            droppedSlot = slot.dataset.slotId;
+          }
+        });
+
+        if (droppedSlot) {
+          attemptPlace(item.id, droppedSlot);
+        } else {
+          renderAll();
+        }
+      };
+
+      document.addEventListener("pointermove", onMove);
+      document.addEventListener("pointerup", onUp);
+    }
+
+    function attemptPlace(chipId, slotId) {
+      if (state.lockedSlots[slotId]) return;
+      state.selectedChipId = null;
+      const chipItem = config.items.find((x) => x.id === chipId);
+
+      if (chipId === slotId) {
+        state.placements[chipId] = slotId;
+        state.lockedSlots[slotId] = true;
+        state.flashWrongSlot = null;
+        const total = config.items.length;
+        const done = Object.keys(state.lockedSlots).length;
+        if (done === total) {
+          setStatus("Excellent! All labels are placed correctly!", "right");
+        } else {
+          setStatus(`Correct! "${chipItem ? chipItem.label : ""}" is right.`, "right");
+        }
+        renderAll();
+      } else {
+        state.flashWrongSlot = slotId;
+        setStatus(`Wrong spot for "${chipItem ? chipItem.label : ""}". Try again from the Labels bar!`, "wrong");
+        renderAll();
+        setTimeout(() => {
+          state.flashWrongSlot = null;
+          renderAll();
+        }, 650);
+      }
+    }
+
+    function updateProgress() {
+      const total = config.items.length;
+      const correctCount = Object.keys(state.lockedSlots).length;
+      const pct = total ? Math.round((correctCount / total) * 100) : 0;
+      scoreDisplay.textContent = `${correctCount} / ${total}`;
+      progressFill.style.width = `${pct}%`;
+      progressPercent.textContent = `${pct}%`;
+    }
+
+    document.getElementById("helpBtn").addEventListener("click", (e) => {
+      const box = document.getElementById("helpBox");
+      const open = box.hasAttribute("hidden");
+      box.toggleAttribute("hidden", !open);
+      e.currentTarget.setAttribute("aria-expanded", String(open));
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      state.placements = {};
+      state.lockedSlots = {};
+      state.selectedChipId = null;
+      state.flashWrongSlot = null;
+      setStatus("Activity restarted. Drag a label to its matching spot!");
+      renderAll();
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>

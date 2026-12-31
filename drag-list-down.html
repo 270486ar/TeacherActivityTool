@@ -1,1 +1,495 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1746a2">
+  <title>ClassMiss.in | The Frankfurt Parliament (1848)</title>
+  <style>
+    :root {
+      --bg: #f4f7fc;
+      --card: #ffffff;
+      --text: #17233b;
+      --muted: #64748b;
+      --border: #d9e2f2;
+      --accent: #1746a2;
+      --accent-hover: #103982;
+      --pale: #eef4ff;
+      --ok-bg: #ecfdf5;
+      --ok-border: #10b981;
+      --ok-text: #065f46;
+      --err-bg: #fef2f2;
+      --err-border: #ef4444;
+      --err-text: #991b1b;
+      --shadow: 0 12px 32px rgba(23, 70, 162, 0.10);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0 0 44px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+    }
+
+    .topbar {
+      background: var(--accent);
+      color: #fff;
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 3px 14px rgba(16, 45, 102, 0.22);
+    }
+
+    .brand {
+      font-weight: 850;
+      letter-spacing: 0.3px;
+      font-size: 20px;
+      line-height: 1.15;
+    }
+
+    .brand small {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      opacity: 0.88;
+      letter-spacing: 1.4px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 24px auto 0;
+      padding: 0 16px;
+    }
+
+    .school-header {
+      background: #0f172a;
+      color: #fff;
+      border-radius: 14px;
+      padding: 18px 24px;
+      text-align: center;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .school-header .eyebrow {
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #93c5fd;
+      margin-bottom: 4px;
+    }
+
+    .school-header h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      letter-spacing: 0.02em;
+    }
+
+    .school-header p {
+      margin: 4px 0 0;
+      font-size: 0.95rem;
+      color: #cbd5e1;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+    }
+
+    .header-row h2 {
+      margin: 0;
+      font-size: 1.08rem;
+      color: var(--accent);
+    }
+
+    .value-badge {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--pale);
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid #c8d8fa;
+    }
+
+    .statement-box {
+      background: #fbfcff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+      font-size: 1.02rem;
+      margin-bottom: 18px;
+    }
+
+    select.cloze-select {
+      font-family: inherit;
+      font-size: 0.96rem;
+      padding: 4px 8px;
+      margin: 0 3px;
+      border: 1.5px solid #94a3b8;
+      border-radius: 7px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    select.cloze-select.correct {
+      border-color: var(--ok-border);
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+
+    select.cloze-select.incorrect {
+      border-color: var(--err-border);
+      background: var(--err-bg);
+      color: var(--err-text);
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    button {
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.93rem;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      min-height: 42px;
+    }
+
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .btn-secondary {
+      background: var(--pale);
+      color: var(--accent);
+      border-color: #c8d8fa;
+    }
+    .btn-secondary:hover { background: #e0ecff; }
+
+    .feedback-panel {
+      display: none;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+
+    .feedback-panel.show { display: block; }
+
+    .feedback-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 12px;
+      font-size: 0.92rem;
+    }
+
+    .feedback-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+
+    .tag {
+      display: inline-block;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      min-width: 78px;
+      text-align: center;
+    }
+
+    .tag.correct {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border: 1px solid var(--ok-border);
+    }
+
+    .tag.incorrect {
+      background: var(--err-bg);
+      color: var(--err-text);
+      border: 1px solid var(--err-border);
+    }
+
+    .overall-message { font-weight: 700; margin: 6px 0 4px; }
+    .overall-message.ok { color: var(--ok-text); }
+    .overall-message.err { color: var(--err-text); }
+    .score-line { font-size: 0.96rem; font-weight: 700; margin: 0; }
+
+    .footer {
+      text-align: center;
+      color: #8a97aa;
+      font-size: 12px;
+      padding: 18px 12px 0;
+    }
+
+    @media (max-width: 640px) {
+      .panel { padding: 18px 16px; }
+      .school-header h1 { font-size: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">ClassMiss.in <small>EDTECH SOLUTIONS</small></div>
+  </header>
+
+  <div class="container">
+    <header class="school-header">
+      <div class="eyebrow">Interactive Cloze Activity</div>
+      <h1 id="activity-title">The Frankfurt Parliament (1848)</h1>
+      <p id="subject-display">Class 10 Social Science · History: The Rise of Nationalism in Europe</p>
+    </header>
+
+    <main class="panel" aria-labelledby="quiz-heading">
+      <div class="header-row">
+        <h2 id="quiz-heading">Complete the passage by choosing the correct term or phrase from each drop-down list.</h2>
+        <span class="value-badge" id="value-badge">Value: 6</span>
+      </div>
+
+      <div class="statement-box" id="statement-container"></div>
+
+      <div class="actions">
+        <button type="button" class="btn-primary" id="check-btn">Check answer</button>
+        <button type="button" class="btn-secondary" id="reset-btn">Try again</button>
+      </div>
+
+      <section class="feedback-panel" id="feedback-panel" aria-live="polite">
+        <table class="feedback-table" id="feedback-table"></table>
+        <p class="overall-message" id="overall-message"></p>
+        <p class="score-line" id="score-line"></p>
+      </section>
+    </main>
+
+    <div class="footer">ClassMiss.in · Learn, practise and assess</div>
+  </div>
+
+  <script>
+    const QUESTION = {
+      subject: "Class 10 Social Science — History: The Rise of Nationalism in Europe",
+      title: "Complete the passage by choosing the correct term or phrase from each drop-down list.",
+      value: 6,
+      template:
+        "In the German regions a large number of political associations whose members were middle-class professionals, businessmen and prosperous artisans came together in the city of {{b1}} and decided to vote for an all-German National Assembly. " +
+        "On {{b2}}, {{b3}} elected representatives marched in a festive procession to take their places in the Frankfurt parliament convened in the {{b4}}. " +
+        "They drafted a constitution for a German nation to be headed by a monarchy subject to a parliament. " +
+        "When the deputies offered the crown on these terms to {{b5}}, King of Prussia, he rejected it and joined other monarchs to oppose the elected assembly. " +
+        "While the opposition of the aristocracy and military became stronger, the social basis of parliament eroded. " +
+        "The parliament was dominated by the {{b6}} who resisted the demands of workers and artisans and consequently lost their support. " +
+        "In the end troops were called in and the assembly was forced to disband.",
+      blanks: {
+        b1: {
+          options: ["Berlin", "Frankfurt", "Vienna", "Munich"],
+          answer: "Frankfurt",
+          feedbackCorrect: "Correct — the political associations gathered in Frankfurt.",
+          feedbackIncorrect: "The all-German National Assembly met in the city of Frankfurt."
+        },
+        b2: {
+          options: ["14 July 1789", "18 May 1848", "18 January 1871", "15 August 1848"],
+          answer: "18 May 1848",
+          feedbackCorrect: "Correct — the procession took place on 18 May 1848.",
+          feedbackIncorrect: "The elected representatives marched on 18 May 1848."
+        },
+        b3: {
+          options: ["500", "720", "831", "950"],
+          answer: "831",
+          feedbackCorrect: "Correct — 831 elected representatives took their places.",
+          feedbackIncorrect: "The Frankfurt parliament had 831 elected representatives."
+        },
+        b4: {
+          options: ["Palace of Versailles", "Church of St Paul", "Hall of Mirrors", "Bastille Fortress"],
+          answer: "Church of St Paul",
+          feedbackCorrect: "Correct — it was convened in the Church of St Paul.",
+          feedbackIncorrect: "The Frankfurt parliament was convened in the Church of St Paul."
+        },
+        b5: {
+          options: ["Kaiser William I", "Otto von Bismarck", "Friedrich Wilhelm IV", "Duke Metternich"],
+          answer: "Friedrich Wilhelm IV",
+          feedbackCorrect: "Correct — Friedrich Wilhelm IV rejected the crown.",
+          feedbackIncorrect: "The crown was offered to Friedrich Wilhelm IV, King of Prussia."
+        },
+        b6: {
+          options: ["aristocracy", "middle classes", "workers and artisans", "clergy"],
+          answer: "middle classes",
+          feedbackCorrect: "Correct — the middle classes dominated and resisted workers' demands.",
+          feedbackIncorrect: "The parliament was dominated by the middle classes."
+        }
+      }
+    };
+
+    const subjectDisplay = document.getElementById("subject-display");
+    const quizHeading = document.getElementById("quiz-heading");
+    const valueBadge = document.getElementById("value-badge");
+    const statementEl = document.getElementById("statement-container");
+    const checkBtn = document.getElementById("check-btn");
+    const resetBtn = document.getElementById("reset-btn");
+    const feedbackPanel = document.getElementById("feedback-panel");
+    const feedbackTable = document.getElementById("feedback-table");
+    const overallMessage = document.getElementById("overall-message");
+    const scoreLine = document.getElementById("score-line");
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function shuffleArray(items) {
+      const copy = items.slice();
+      for (let i = copy.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function populateSelectOptions(select, options) {
+      select.innerHTML = "";
+      const placeholder = document.createElement("option");
+      placeholder.value = "";
+      placeholder.textContent = "Choose…";
+      select.appendChild(placeholder);
+
+      shuffleArray(options).forEach((opt) => {
+        const option = document.createElement("option");
+        option.value = opt;
+        option.textContent = opt;
+        select.appendChild(option);
+      });
+    }
+
+    function renderStatement() {
+      subjectDisplay.textContent = QUESTION.subject || "";
+      quizHeading.textContent = QUESTION.title || "";
+      valueBadge.textContent = `Value: ${QUESTION.value}`;
+      statementEl.innerHTML = "";
+      feedbackPanel.classList.remove("show");
+      feedbackTable.innerHTML = "";
+
+      const parts = QUESTION.template.split(/(\{\{[^}]+\}\})/g);
+      parts.forEach((part) => {
+        const match = part.match(/^\{\{([^}]+)\}\}$/);
+        if (match) {
+          const key = match[1].trim();
+          const blank = QUESTION.blanks[key];
+          if (!blank) {
+            statementEl.appendChild(document.createTextNode(part));
+            return;
+          }
+          const select = document.createElement("select");
+          select.id = `select-${key}`;
+          select.className = "cloze-select";
+          populateSelectOptions(select, blank.options);
+
+          select.addEventListener("change", () => {
+            select.classList.remove("correct", "incorrect");
+          });
+
+          statementEl.appendChild(select);
+        } else {
+          statementEl.appendChild(document.createTextNode(part));
+        }
+      });
+    }
+
+    function checkAnswer() {
+      const keys = Object.keys(QUESTION.blanks);
+      let correctCount = 0;
+      feedbackTable.innerHTML = "";
+
+      keys.forEach((key) => {
+        const blank = QUESTION.blanks[key];
+        const select = document.getElementById(`select-${key}`);
+        if (!select) return;
+        const chosen = select.value;
+
+        select.classList.remove("correct", "incorrect");
+
+        const row = document.createElement("tr");
+        const statusCell = document.createElement("td");
+        statusCell.style.width = "100px";
+
+        const detailCell = document.createElement("td");
+        const tag = document.createElement("span");
+
+        if (chosen === blank.answer) {
+          correctCount += 1;
+          select.classList.add("correct");
+          tag.className = "tag correct";
+          tag.textContent = "correct";
+          detailCell.innerHTML = `<strong>${escapeHtml(chosen)}</strong> - ${escapeHtml(blank.feedbackCorrect)}`;
+        } else {
+          select.classList.add("incorrect");
+          tag.className = "tag incorrect";
+          tag.textContent = "incorrect";
+          const label = chosen === "" ? "(no selection)" : chosen;
+          detailCell.innerHTML = `<strong>${escapeHtml(label)}</strong> - ${escapeHtml(blank.feedbackIncorrect)}`;
+        }
+
+        statusCell.appendChild(tag);
+        row.append(statusCell, detailCell);
+        feedbackTable.appendChild(row);
+      });
+
+      const points = Math.round((correctCount / keys.length) * QUESTION.value);
+
+      if (correctCount === keys.length) {
+        overallMessage.textContent = `Excellent! All ${keys.length} answers are correct.`;
+        overallMessage.className = "overall-message ok";
+      } else {
+        overallMessage.textContent = "Some answers are incorrect. Please review and try again.";
+        overallMessage.className = "overall-message err";
+      }
+
+      scoreLine.textContent = `Points scored this item: ${points} / ${QUESTION.value}`;
+      feedbackPanel.classList.add("show");
+    }
+
+    function resetActivity() {
+      Object.keys(QUESTION.blanks).forEach((key) => {
+        const sel = document.getElementById(`select-${key}`);
+        if (!sel) return;
+        populateSelectOptions(sel, QUESTION.blanks[key].options);
+        sel.value = "";
+        sel.classList.remove("correct", "incorrect");
+      });
+      feedbackPanel.classList.remove("show");
+      feedbackTable.innerHTML = "";
+    }
+
+    checkBtn.addEventListener("click", checkAnswer);
+    resetBtn.addEventListener("click", resetActivity);
+
+    renderStatement();
+  </script>
+</body>
+</html>

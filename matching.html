@@ -1,128 +1,369 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#1746a2">
-<title>ClassMiss | Match the Following</title>
-<style>
-:root{--blue:#1746a2;--blue2:#2563eb;--pale:#eef4ff;--ink:#17233b;--muted:#64748b;--line:#d9e2f2;--green:#16834a;--red:#c83232;--shadow:0 12px 32px rgba(23,70,162,.10)}
-*{box-sizing:border-box}body{margin:0;background:#f4f7fc;color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-button,input,textarea{font:inherit}button{cursor:pointer}.topbar{background:var(--blue);color:white;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;box-shadow:0 3px 14px #102d6633}
-.brand{font-weight:850;letter-spacing:.3px;font-size:20px}.brand small{display:block;font-size:11px;font-weight:500;opacity:.85;letter-spacing:1.4px}
-main{max-width:1120px;margin:28px auto;padding:0 18px 50px}.activity-card,.score-card,.history-card{background:white;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
-.activity-head{padding:24px 26px 16px}.eyebrow{color:var(--blue);font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}.activity-head h1{margin:6px 0;font-size:clamp(23px,4vw,32px);line-height:1.2}.activity-head p{margin:8px 0 0;color:var(--muted)}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;padding:0 26px 20px}.btn{border:0;border-radius:10px;padding:11px 17px;font-weight:750;transition:.15s;min-height:44px}.btn:active{transform:scale(.98)}.primary{background:var(--blue);color:white}.primary:hover{background:#103982}.secondary{background:var(--pale);color:var(--blue);border:1px solid #c8d8fa}.plain{background:white;color:var(--ink);border:1px solid var(--line)}
-.board{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:0 26px 26px}.column{border:1px solid var(--line);border-radius:15px;padding:16px;background:#fbfcff;min-width:0}.column h2{font-size:16px;margin:0 0 13px;color:var(--blue);display:flex;justify-content:space-between;align-items:center}.items{display:grid;gap:10px}.match-item{min-height:62px;width:100%;border:1.5px solid var(--line);border-radius:12px;background:white;padding:12px;display:flex;align-items:center;gap:12px;text-align:left;color:var(--ink);font-weight:650;position:relative;transition:.16s;touch-action:pan-y}.match-item:hover{border-color:#8aa9ed;box-shadow:0 4px 12px #1746a214}.match-item.selected{border:2px solid var(--blue2);background:#edf4ff;box-shadow:0 0 0 3px #2563eb22}.match-item.paired{border:2px solid var(--pair-color);background:var(--pair-fill);box-shadow:inset 0 0 0 1px var(--pair-color)}.match-item.paired .item-num{background:var(--pair-color);color:white}.match-item.drop-target{border:2px dashed var(--blue2);background:#e8f0ff;transform:scale(1.015)}.match-item.correct{border:2px solid var(--green);background:#edfff4}.match-item.wrong{border:2px solid var(--red);background:#fff0f0}.match-item:disabled{cursor:default;opacity:1}.item-num{width:27px;height:27px;border-radius:8px;background:var(--pale);color:var(--blue);display:grid;place-items:center;font-size:12px;flex:0 0 auto}.match-item img{width:56px;height:48px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}.drop-hint{margin-left:auto;color:#8a98ad;font-size:12px;font-weight:500}.column-note{font-size:12px;color:var(--muted);margin:-7px 0 12px}
-.status{margin:0 26px 22px;padding:12px 15px;background:#f4f7fc;border-radius:11px;color:var(--muted);font-size:14px}.score-card{display:none;margin:0 26px 24px;padding:18px 20px;border-color:#c8d8fa}.score-card.show{display:block}.score-card h3{margin:0 0 12px;color:var(--blue)}.score-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.score-metric{background:#f4f7fc;border-radius:11px;padding:12px;text-align:center}.score-metric strong{display:block;font-size:24px;color:var(--blue)}.score-metric span{font-size:12px;color:var(--muted)}
-.history-card{margin-top:20px;padding:18px 22px}.history-card h3{margin:0 0 8px}.history-list{display:grid;gap:7px}.history-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #edf1f7;font-size:13px}.history-row:last-child{border:0}.empty{color:var(--muted);font-size:13px}
-.footer{text-align:center;color:#8a97aa;font-size:12px;padding:24px}
-@media(max-width:680px){.topbar{padding:12px 15px}.brand{font-size:17px}main{margin:16px auto;padding:0 11px 35px}.activity-head{padding:20px 17px 13px}.toolbar{padding:0 17px 16px}.board{grid-template-columns:1fr;gap:12px;padding:0 14px 18px}.column{padding:13px}.status{margin:0 14px 17px}.score-card{margin:0 14px 18px}.score-grid{grid-template-columns:repeat(2,1fr)}.btn{flex:1}.history-card{padding:16px}.activity-head h1{font-size:24px}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClassMiss.in — Match the Following</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'] },
+          colors: {
+            royal: {
+              50: '#EFF6FF',
+              100: '#DBEAFE',
+              200: '#BFDBFE',
+              500: '#3B82F6',
+              600: '#2563EB',
+              700: '#1D4ED8',
+              800: '#1E40AF',
+              900: '#1E3A8A'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html, body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+
+    /* Smooth card transitions & drag states */
+    .match-card {
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+      touch-action: manipulation;
+    }
+    .match-card:hover:not(.locked) {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px -4px rgba(29, 78, 216, 0.14);
+    }
+    .match-card.dragging {
+      opacity: 0.55;
+      transform: scale(0.98);
+      border-style: dashed;
+    }
+    .match-card.drag-over {
+      border-color: #1D4ED8 !important;
+      background-color: #EFF6FF !important;
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.22);
+      transform: scale(1.015);
+    }
+    .match-card.selected {
+      border-color: #1D4ED8 !important;
+      background-color: #EFF6FF !important;
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.24);
+    }
+
+    /* Subtle animations */
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeSlideIn 0.28s ease-out forwards;
+    }
+    @keyframes toastPop {
+      0% { opacity: 0; transform: translate(-50%, 16px) scale(0.96); }
+      15% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      85% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, 8px) scale(0.98); }
+    }
+    .toast-animate {
+      animation: toastPop 2.6s ease forwards;
+    }
+  </style>
 </head>
-<body>
-<header class="topbar">
-  <div class="brand">ClassMiss.in <small>EDTECH SOLUTIONS</small></div>
-</header>
-<main>
-  <section class="activity-card">
-    <div class="activity-head"><div class="eyebrow">Interactive Learning Activity</div><h1 id="activityTitle"></h1><p id="instructions"></p></div>
-    <div class="toolbar">
-      <button class="btn primary" id="submitBtn">Submit answers</button>
-      <button class="btn secondary" id="restartBtn">Restart</button>
-      <button class="btn plain" id="tryAgainBtn" hidden>Try again</button>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="sticky top-0 z-30 bg-gradient-to-r from-royal-900 via-royal-800 to-royal-700 text-white shadow-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand + Title -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-white text-royal-700 flex items-center justify-center font-extrabold text-lg shadow-sm shrink-0">
+          CM
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold tracking-wider uppercase bg-white/15 px-2 py-0.5 rounded-full">ClassMiss.in</span>
+            <span id="modeBadge" class="text-xs font-semibold bg-emerald-400/20 text-emerald-100 border border-emerald-300/30 px-2 py-0.5 rounded-full">Student Mode</span>
+          </div>
+          <h1 id="headerTitle" class="text-base sm:text-lg font-bold truncate leading-snug mt-0.5">
+            Match the Scientist with the Discovery
+          </h1>
+        </div>
+      </div>
     </div>
-    <div class="board">
-      <section class="column"><h2>Column A <span class="drop-hint">Select an item</span></h2><p class="column-note">Choose a question, then choose its match in Column B.</p><div class="items" id="columnA"></div></section>
-      <section class="column"><h2>Column B <span class="drop-hint">Shuffled</span></h2><p class="column-note">Tap an answer or drag a question onto it.</p><div class="items" id="columnB"></div></section>
-    </div>
-    <div class="status" id="status" role="status" aria-live="polite">Select one item in Column A, then select its matching answer in Column B.</div>
-    <section class="score-card" id="scoreCard" aria-live="polite"><h3>Your Result</h3><div class="score-grid">
-      <div class="score-metric"><strong id="totalScore">0</strong><span>Total questions</span></div><div class="score-metric"><strong id="correctScore">0</strong><span>Correct</span></div><div class="score-metric"><strong id="wrongScore">0</strong><span>Wrong / unanswered</span></div><div class="score-metric"><strong id="percentScore">0%</strong><span>Final score</span></div>
-    </div></section>
-  </section>
-  <section class="history-card"><h3>Recent student results</h3><div class="history-list" id="historyList"></div></section>
-</main>
-<div class="footer">ClassMiss.in · Learn, practise and assess</div>
-<script type="application/json" id="activity-config">
-{
-  "version": 1,
-  "title": "Match the Scientist with the Discovery",
-  "instructions": "Match each scientist in Column A with the correct discovery or contribution in Column B. Select an item from Column A and then select its match.",
-  "pairs": [
-    {"id":"p1","a":"Isaac Newton","b":"Gravity","image":""},
-    {"id":"p2","a":"Alexander Fleming","b":"Penicillin","image":""},
-    {"id":"p3","a":"Marie Curie","b":"Radioactivity","image":""},
-    {"id":"p4","a":"Thomas Edison","b":"Electric Bulb","image":""},
-    {"id":"p5","a":"Galileo Galilei","b":"Telescope observations","image":""}
-  ]
-}
-</script>
-<script>
-(() => {
-'use strict';
-const RESULTS_KEY='classmiss_match_results_v1';
-const $=id=>document.getElementById(id);
-const clone=o=>JSON.parse(JSON.stringify(o));
-const config=clone(JSON.parse($('activity-config').textContent));
-let selectedA=null, matches={}, shuffledB=[], submitted=false, dragId=null;
-function results(){try{return JSON.parse(localStorage.getItem(RESULTS_KEY)||'[]')}catch(e){return []}}
-function shuffle(items){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function renderHeader(){$('activityTitle').textContent=config.title||'Match the Following';$('instructions').textContent=config.instructions||'Match each item with the correct answer.';}
-function resetAttempt(message='Select one item in Column A, then select its matching answer in Column B.'){
- selectedA=null;matches={};submitted=false;shuffledB=shuffle(config.pairs);$('scoreCard').classList.remove('show');$('tryAgainBtn').hidden=true;$('submitBtn').hidden=false;$('status').textContent=message;renderBoard();
-}
-function renderBoard(){
- const a=$('columnA'),b=$('columnB');a.innerHTML='';b.innerHTML='';
- config.pairs.forEach((p,i)=>{
-  const btn=document.createElement('button');btn.type='button';btn.className='match-item'+(selectedA===p.id?' selected':'');btn.dataset.id=p.id;btn.draggable=!submitted;
-  const pairIndex=Object.keys(matches).indexOf(p.id),pairHue=(pairIndex*67+205)%360;
-  if(matches[p.id]){btn.classList.add('paired');btn.style.setProperty('--pair-color',`hsl(${pairHue} 68% 42%)`);btn.style.setProperty('--pair-fill',`hsl(${pairHue} 85% 95%)`);}
-  btn.innerHTML=`<span class="item-num">${i+1}</span>${p.image?`<img src="${p.image}" alt="">`:''}<span>${escapeHtml(p.a)}</span>${matches[p.id]?`<span class="drop-hint">↔ ${i+1} matched</span>`:''}`;
-  btn.disabled=submitted;btn.addEventListener('click',()=>selectA(p.id));btn.addEventListener('dragstart',e=>{dragId=p.id;e.dataTransfer.setData('text/plain',p.id);e.dataTransfer.effectAllowed='move';});
-  a.appendChild(btn);
- });
- shuffledB.forEach((p,i)=>{
-  const btn=document.createElement('button');btn.type='button';btn.className='match-item';btn.dataset.id=p.id;btn.draggable=false;
-  const owner=Object.keys(matches).find(k=>matches[k]===p.id);
-  if(owner){const pairIndex=Object.keys(matches).indexOf(owner),pairHue=(pairIndex*67+205)%360;btn.classList.add('paired');btn.style.setProperty('--pair-color',`hsl(${pairHue} 68% 42%)`);btn.style.setProperty('--pair-fill',`hsl(${pairHue} 85% 95%)`);}
-  btn.innerHTML=`<span class="item-num">${String.fromCharCode(65+i)}</span><span>${escapeHtml(p.b)}</span>${owner?`<span class="drop-hint">↔ ${config.pairs.findIndex(x=>x.id===owner)+1} matched</span>`:'<span class="drop-hint">Drop here</span>'}`;
-  if(submitted&&owner){btn.classList.add(owner===p.id?'correct':'wrong');}
-  btn.disabled=submitted;btn.addEventListener('click',()=>selectB(p.id));
-  btn.addEventListener('dragover',e=>{if(!submitted){e.preventDefault();btn.classList.add('drop-target');}});
-  btn.addEventListener('dragleave',()=>btn.classList.remove('drop-target'));
-  btn.addEventListener('drop',e=>{e.preventDefault();btn.classList.remove('selected');const id=e.dataTransfer.getData('text/plain')||dragId;if(id)makeMatch(id,p.id);});
-  b.appendChild(btn);
- });
- if(submitted)showAnswerFeedback();
-}
-function selectA(id){if(submitted)return;selectedA=id;$('status').textContent='Now select the matching answer in Column B.';renderBoard();}
-function selectB(id){if(submitted)return;if(!selectedA){$('status').textContent='First select an item in Column A.';return;}makeMatch(selectedA,id);}
-function makeMatch(a,b){if(submitted)return;Object.keys(matches).forEach(k=>{if(matches[k]===b)delete matches[k];});matches[a]=b;selectedA=null;$('status').textContent='Match recorded. Both matched cells now share the same colour. Continue with the remaining questions.';renderBoard();}
-function showAnswerFeedback(){
- config.pairs.forEach(p=>{
-  const left=$('columnA').querySelector(`[data-id="${p.id}"]`);if(!left)return;
-  const rightId=matches[p.id],right=$('columnB').querySelector(`[data-id="${rightId}"]`);
-  if(matches[p.id]===p.id){left.classList.add('correct');if(right)right.classList.add('correct');}
-  else{left.classList.add('wrong');if(right)right.classList.add('wrong');}
- });
-}
-function submit(){
- if(submitted)return;
- if(!config.pairs.length){$('status').textContent='No matching pairs found.';return;}
- submitted=true;const total=config.pairs.length,correct=config.pairs.filter(p=>matches[p.id]===p.id).length,wrong=total-correct,pct=Math.round(correct/total*100);
- $('totalScore').textContent=total;$('correctScore').textContent=correct;$('wrongScore').textContent=wrong;$('percentScore').textContent=pct+'%';$('scoreCard').classList.add('show');$('submitBtn').hidden=true;$('tryAgainBtn').hidden=false;
- $('status').textContent=pct===100?'Excellent! All matches are correct.':`You got ${correct} out of ${total} correct. Review the feedback and try again.`;
- const record={date:new Date().toISOString(),title:config.title,total,correct,wrong,percent:pct};const list=results();list.unshift(record);localStorage.setItem(RESULTS_KEY,JSON.stringify(list.slice(0,100)));
- renderBoard();renderHistory();
-}
-function renderHistory(){const list=results();$('historyList').innerHTML=list.length?list.slice(0,8).map(r=>`<div class="history-row"><span>${escapeHtml(r.title)} · ${new Date(r.date).toLocaleString()}</span><strong>${r.correct}/${r.total} (${r.percent}%)</strong></div>`).join(''):'<div class="empty">No student results saved in this browser yet.</div>';}
-$('submitBtn').addEventListener('click',submit);
-$('restartBtn').addEventListener('click',()=>resetAttempt('Activity restarted. Match the items again.'));
-$('tryAgainBtn').addEventListener('click',()=>resetAttempt('Try again: the answer order has been shuffled.'));
-renderHeader();resetAttempt();renderHistory();
-})();
-</script>
-</body>
-</html>
+  </header>
+
+  <!-- ===================== MAIN CONTENT ===================== -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== STUDENT MODE VIEW ==================== -->
+    <section id="studentView" class="space-y-6 animate-fade-in">
+
+      <!-- Activity Banner & Instructions -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="space-y-1.5">
+          <h2 id="studentTitle" class="text-xl sm:text-2xl font-extrabold text-royal-900">
+            Match the Scientist with the Discovery
+          </h2>
+          <p id="studentInstructions" class="text-slate-600 text-sm sm:text-base max-w-3xl">
+            Drag an item from Column A and drop it onto its match in Column B, or tap to select one from each column.
+          </p>
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="bg-royal-50 border border-royal-100 rounded-xl px-4 py-2 text-center">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-royal-700">Matched</div>
+            <div id="progressCounter" class="text-lg font-extrabold text-royal-900">0 / 5</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Score Panel (Hidden until submitted) -->
+      <div id="scorePanel" class="hidden bg-white rounded-2xl border-2 border-royal-200 shadow-md p-5 sm:p-6 animate-fade-in">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4 mb-4">
+          <div class="flex items-center gap-3">
+            <div id="scoreIcon" class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl bg-royal-50 text-royal-700">
+              🎯
+            </div>
+            <div>
+              <h3 id="scoreHeadline" class="text-lg sm:text-xl font-extrabold text-slate-900">Great Attempt!</h3>
+              <p id="scoreSubtext" class="text-sm text-slate-600">Review your feedback below and try again to improve.</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="scorePercentBadge" class="text-2xl font-extrabold text-royal-700 bg-royal-50 border border-royal-200 px-4 py-1.5 rounded-xl">0%</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center">
+            <div class="text-xs font-semibold text-slate-500 uppercase">Total Questions</div>
+            <div id="statTotal" class="text-2xl font-extrabold text-slate-800 mt-1">0</div>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 text-center">
+            <div class="text-xs font-semibold text-emerald-700 uppercase">Correct Answers</div>
+            <div id="statCorrect" class="text-2xl font-extrabold text-emerald-700 mt-1">0</div>
+          </div>
+          <div class="bg-rose-50 border border-rose-200 rounded-xl p-3.5 text-center">
+            <div class="text-xs font-semibold text-rose-700 uppercase">Wrong Answers</div>
+            <div id="statWrong" class="text-2xl font-extrabold text-rose-700 mt-1">0</div>
+          </div>
+          <div class="bg-royal-50 border border-royal-200 rounded-xl p-3.5 text-center">
+            <div class="text-xs font-semibold text-royal-700 uppercase">Final Score</div>
+            <div id="statScore" class="text-2xl font-extrabold text-royal-800 mt-1">0 / 0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Helper Hint Bar -->
+      <div id="hintBar" class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-slate-500 px-1">
+        <div class="flex items-center gap-2">
+          <span class="inline-block w-2 h-2 rounded-full bg-royal-600"></span>
+          <span>Tip: Drag &amp; drop between columns, <strong>or</strong> tap an item in Column A then tap its match in Column B.</span>
+        </div>
+        <button id="clearSelectionBtn" type="button" class="hidden text-royal-700 font-semibold hover:underline">
+          Clear selection
+        </button>
+      </div>
+
+      <!-- Two-Column Matching Board -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+        <!-- Column A -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between px-1">
+            <h3 class="text-sm font-bold uppercase tracking-wider text-royal-900 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-royal-700 text-white flex items-center justify-center text-xs">A</span>
+              Column A
+            </h3>
+            <span class="text-xs text-slate-400 font-medium">Fixed order</span>
+          </div>
+          <div id="columnA" class="space-y-3"></div>
+        </div>
+
+        <!-- Column B -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between px-1">
+            <h3 class="text-sm font-bold uppercase tracking-wider text-royal-900 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-royal-700 text-white flex items-center justify-center text-xs">B</span>
+              Column B
+            </h3>
+            <span class="text-xs text-slate-400 font-medium">Shuffled</span>
+          </div>
+          <div id="columnB" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- Student Action Controls -->
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <button id="submitBtn" type="button"
+          class="inline-flex items-center justify-center gap-2 bg-royal-700 hover:bg-royal-800 active:scale-[0.98] text-white font-bold text-base px-8 py-3.5 rounded-xl shadow-md hover:shadow-lg transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+          Submit Answers
+        </button>
+
+        <button id="tryAgainBtn" type="button"
+          class="inline-flex items-center justify-center gap-2 bg-white hover:bg-royal-50 text-royal-700 border-2 border-royal-200 font-bold text-base px-6 py-3.5 rounded-xl shadow-sm transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 12a8 8 0 11-2.34-5.66L20 9" />
+          </svg>
+          Try Again
+        </button>
+
+        <button id="restartBtn" type="button"
+          class="inline-flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-900 text-white font-bold text-base px-6 py-3.5 rounded-xl shadow-sm transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1M16 8l-4-4-4 4M12 4v12" />
+          </svg>
+          Restart &amp; Shuffle
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500">
+    Powered by <span class="font-bold text-royal-700">ClassMiss.in</span> &bull; Reusable Match the Following Template (Classes 8–12)
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-sm font-semibold px-5 py-3 rounded-xl shadow-xl pointer-events-none"></div>
+
+  <script>
+    /**
+     * =========================================================================
+     * 1. ACTIVITY CONFIGURATION (Student-Only Embedded Data)
+     * =========================================================================
+     */
+    const defaultActivityConfig = {
+      id: "science-discoveries-001",
+      title: "Match the Scientist with the Discovery",
+      instructions: "Drag an item from Column A and drop it onto its match in Column B, or tap to select one from each column.",
+      pairs: [
+        { id: "p1", textA: "Isaac Newton", imageA: null, textB: "Gravity", imageB: null },
+        { id: "p2", textA: "Alexander Fleming", imageA: null, textB: "Penicillin", imageB: null },
+        { id: "p3", textA: "Marie Curie", imageA: null, textB: "Radioactivity", imageB: null },
+        { id: "p4", textA: "Thomas Edison", imageA: null, textB: "Electric Bulb", imageB: null },
+        { id: "p5", textA: "Galileo Galilei", imageA: null, textB: "Telescope observations", imageB: null }
+      ]
+    };
+
+    const ACTIVITY_STORAGE_KEY = "classmiss_match_activity_v1";
+    const RESULTS_STORAGE_KEY = "classmiss_match_results_v1";
+
+    const PAIR_COLORS = [
+      { bg: "bg-blue-600", soft: "bg-blue-50", border: "border-blue-400", text: "text-blue-800" },
+      { bg: "bg-purple-600", soft: "bg-purple-50", border: "border-purple-400", text: "text-purple-800" },
+      { bg: "bg-teal-600", soft: "bg-teal-50", border: "border-teal-400", text: "text-teal-800" },
+      { bg: "bg-amber-500", soft: "bg-amber-50", border: "border-amber-400", text: "text-amber-900" },
+      { bg: "bg-pink-600", soft: "bg-pink-50", border: "border-pink-400", text: "text-pink-800" },
+      { bg: "bg-indigo-600", soft: "bg-indigo-50", border: "border-indigo-400", text: "text-indigo-800" },
+      { bg: "bg-cyan-600", soft: "bg-cyan-50", border: "border-cyan-400", text: "text-cyan-800" },
+      { bg: "bg-orange-500", soft: "bg-orange-50", border: "border-orange-400", text: "text-orange-900" }
+    ];
+
+    /**
+     * =========================================================================
+     * 2. APPLICATION STATE
+     * =========================================================================
+     */
+    let activity = loadActivity();
+    let resultsHistory = loadResults();
+    let shuffledB = [];
+    let matches = {};
+    let selectedA = null;
+    let selectedB = null;
+    let submitted = false;
+    let dragSource = null;
+
+    const modeBadge = document.getElementById("modeBadge");
+    const headerTitle = document.getElementById("headerTitle");
+    const studentTitle = document.getElementById("studentTitle");
+    const studentInstructions = document.getElementById("studentInstructions");
+    const progressCounter = document.getElementById("progressCounter");
+    const columnAEl = document.getElementById("columnA");
+    const columnBEl = document.getElementById("columnB");
+    const clearSelectionBtn = document.getElementById("clearSelectionBtn");
+    const scorePanel = document.getElementById("scorePanel");
+
+    /**
+     * =========================================================================
+     * 3. STORAGE & UTILITY HELPERS
+     * =========================================================================
+     */
+    function deepClone(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function loadActivity() {
+      try {
+        const raw = localStorage.getItem(ACTIVITY_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.pairs) && parsed.pairs.length > 0) {
+            return parsed;
+          }
+        }
+      } catch (err) {
+        console.warn("Failed to load activity from localStorage:", err);
+      }
+      return deepClone(defaultActivityConfig);
+    }
+
+    function loadResults() {
+      try {
+        const raw = localStorage.getItem(RESULTS_STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (err) {
+        console.warn("Failed to load results from localStorage:", err);
+        return [];
+      }
+    }
+
+    function saveResultEntry(entry) {
+      resultsHistory.unshift(entry);
+      try {
+        localStorage.setItem(RESULTS_STORAGE_KEY, JSON.stringify(resultsHistory));
+      } catch (err) {
+        console.warn("Failed to save result to localStorage:", err);
+      }
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.remove("hidden", "toast-animate");
+      void toast.offsetWidth;
+      toast.classList.add("toast-animate");
+      setTimeout(() => {
+        toast.classList.add("

@@ -10,21 +10,38 @@
 *{box-sizing:border-box}body{margin:0;background:#f4f7fc;color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
 button,input,textarea{font:inherit}button{cursor:pointer}.topbar{background:var(--blue);color:white;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;box-shadow:0 3px 14px #102d6633}
 .brand{font-weight:850;letter-spacing:.3px;font-size:20px}.brand small{display:block;font-size:11px;font-weight:500;opacity:.85;letter-spacing:1.4px}
-main{max-width:1120px;margin:28px auto;padding:0 18px 50px}.activity-card,.score-card,.history-card{background:white;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.mode{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:650}.switch{appearance:none;width:46px;height:26px;background:#a9b9d7;border-radius:99px;position:relative;cursor:pointer;outline:0;transition:.2s}.switch:before{content:"";position:absolute;width:20px;height:20px;left:3px;top:3px;border-radius:50%;background:white;transition:.2s}.switch:checked{background:#65d39a}.switch:checked:before{transform:translateX(20px)}
+main{max-width:1120px;margin:28px auto;padding:0 18px 50px}.panel,.activity-card,.score-card,.history-card{background:white;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
 .activity-head{padding:24px 26px 16px}.eyebrow{color:var(--blue);font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}.activity-head h1{margin:6px 0;font-size:clamp(23px,4vw,32px);line-height:1.2}.activity-head p{margin:8px 0 0;color:var(--muted)}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;padding:0 26px 20px}.btn{border:0;border-radius:10px;padding:11px 17px;font-weight:750;transition:.15s;min-height:44px}.btn:active{transform:scale(.98)}.primary{background:var(--blue);color:white}.primary:hover{background:#103982}.secondary{background:var(--pale);color:var(--blue);border:1px solid #c8d8fa}.plain{background:white;color:var(--ink);border:1px solid var(--line)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;padding:0 26px 20px}.btn{border:0;border-radius:10px;padding:11px 17px;font-weight:750;transition:.15s;min-height:44px}.btn:active{transform:scale(.98)}.primary{background:var(--blue);color:white}.primary:hover{background:#103982}.secondary{background:var(--pale);color:var(--blue);border:1px solid #c8d8fa}.plain{background:white;color:var(--ink);border:1px solid var(--line)}.danger{background:#fff0f0;color:var(--red);border:1px solid #ffd1d1}
 .board{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:0 26px 26px}.column{border:1px solid var(--line);border-radius:15px;padding:16px;background:#fbfcff;min-width:0}.column h2{font-size:16px;margin:0 0 13px;color:var(--blue);display:flex;justify-content:space-between;align-items:center}.items{display:grid;gap:10px}.match-item{min-height:62px;width:100%;border:1.5px solid var(--line);border-radius:12px;background:white;padding:12px;display:flex;align-items:center;gap:12px;text-align:left;color:var(--ink);font-weight:650;position:relative;transition:.16s;touch-action:pan-y}.match-item:hover{border-color:#8aa9ed;box-shadow:0 4px 12px #1746a214}.match-item.selected{border:2px solid var(--blue2);background:#edf4ff;box-shadow:0 0 0 3px #2563eb22}.match-item.paired{border:2px solid var(--pair-color);background:var(--pair-fill);box-shadow:inset 0 0 0 1px var(--pair-color)}.match-item.paired .item-num{background:var(--pair-color);color:white}.match-item.drop-target{border:2px dashed var(--blue2);background:#e8f0ff;transform:scale(1.015)}.match-item.correct{border:2px solid var(--green);background:#edfff4}.match-item.wrong{border:2px solid var(--red);background:#fff0f0}.match-item:disabled{cursor:default;opacity:1}.item-num{width:27px;height:27px;border-radius:8px;background:var(--pale);color:var(--blue);display:grid;place-items:center;font-size:12px;flex:0 0 auto}.match-item img{width:56px;height:48px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}.drop-hint{margin-left:auto;color:#8a98ad;font-size:12px;font-weight:500}.column-note{font-size:12px;color:var(--muted);margin:-7px 0 12px}
 .status{margin:0 26px 22px;padding:12px 15px;background:#f4f7fc;border-radius:11px;color:var(--muted);font-size:14px}.score-card{display:none;margin:0 26px 24px;padding:18px 20px;border-color:#c8d8fa}.score-card.show{display:block}.score-card h3{margin:0 0 12px;color:var(--blue)}.score-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.score-metric{background:#f4f7fc;border-radius:11px;padding:12px;text-align:center}.score-metric strong{display:block;font-size:24px;color:var(--blue)}.score-metric span{font-size:12px;color:var(--muted)}
-.history-card{margin-top:20px;padding:18px 22px}.history-card h3{margin:0 0 8px}.history-list{display:grid;gap:7px}.history-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #edf1f7;font-size:13px}.history-row:last-child{border:0}.empty{color:var(--muted);font-size:13px}
+.teacher-panel{display:none;margin:0 0 22px;padding:22px}.teacher-panel.show{display:block}.teacher-panel h2{margin:0 0 4px;font-size:21px}.sub{color:var(--muted);font-size:13px;margin:0 0 18px}.field{display:grid;gap:6px;margin-bottom:13px}.field label{font-size:13px;font-weight:750;color:#344563}.field input,.field textarea,.pair-edit input[type=text]{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px 11px;background:white;color:var(--ink);min-width:0}.field textarea{min-height:72px;resize:vertical}.pair-editor{display:grid;gap:10px;margin:12px 0 16px}.pair-row{display:grid;grid-template-columns:1fr 1fr auto;gap:9px;align-items:center;padding:12px;background:#f8faff;border:1px solid var(--line);border-radius:12px}.pair-edit{display:grid;gap:5px;min-width:0}.pair-edit label{font-size:11px;color:var(--muted);font-weight:750}.pair-image{font-size:12px;color:var(--muted)}.teacher-actions{display:flex;gap:9px;flex-wrap:wrap}.help{font-size:12px;color:var(--muted);margin-top:12px}.history-card{margin-top:20px;padding:18px 22px}.history-card h3{margin:0 0 8px}.history-list{display:grid;gap:7px}.history-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #edf1f7;font-size:13px}.history-row:last-child{border:0}.empty{color:var(--muted);font-size:13px}
 .footer{text-align:center;color:#8a97aa;font-size:12px;padding:24px}
-@media(max-width:680px){.topbar{padding:12px 15px}.brand{font-size:17px}main{margin:16px auto;padding:0 11px 35px}.activity-head{padding:20px 17px 13px}.toolbar{padding:0 17px 16px}.board{grid-template-columns:1fr;gap:12px;padding:0 14px 18px}.column{padding:13px}.status{margin:0 14px 17px}.score-card{margin:0 14px 18px}.score-grid{grid-template-columns:repeat(2,1fr)}.btn{flex:1}.history-card{padding:16px}.activity-head h1{font-size:24px}}
+@media(max-width:680px){.topbar{padding:12px 15px}.brand{font-size:17px}.mode{font-size:12px}main{margin:16px auto;padding:0 11px 35px}.activity-head{padding:20px 17px 13px}.toolbar{padding:0 17px 16px}.board{grid-template-columns:1fr;gap:12px;padding:0 14px 18px}.column{padding:13px}.status{margin:0 14px 17px}.score-card{margin:0 14px 18px}.score-grid{grid-template-columns:repeat(2,1fr)}.teacher-panel{padding:17px}.pair-row{grid-template-columns:1fr}.pair-row .danger{justify-self:start}.btn{flex:1}.history-card{padding:16px}.activity-head h1{font-size:24px}}
 </style>
 </head>
 <body>
 <header class="topbar">
   <div class="brand">ClassMiss.in <small>EDTECH SOLUTIONS</small></div>
+  <label class="mode" for="teacherToggle"><span>Teacher Mode</span><input class="switch" id="teacherToggle" type="checkbox" aria-label="Toggle Teacher Mode"><span id="modeText">OFF</span></label>
 </header>
 <main>
+  <section class="panel teacher-panel" id="teacherPanel" aria-label="Teacher editor">
+    <h2>Teacher Workspace</h2><p class="sub">Edit your activity, manage pairs and save your reusable JSON configuration.</p>
+    <div class="field"><label for="editTitle">Activity title</label><input id="editTitle" type="text"></div>
+    <div class="field"><label for="editInstructions">Instructions</label><textarea id="editInstructions"></textarea></div>
+    <h3>Matching pairs</h3><div class="pair-editor" id="pairEditor"></div>
+    <div class="teacher-actions">
+      <button class="btn secondary" id="addPair">+ Add pair</button>
+      <button class="btn primary" id="saveActivity">Save activity</button>
+      <button class="btn secondary" id="previewActivity">Preview activity</button>
+      <button class="btn plain" id="exportJson">Export JSON</button>
+      <label class="btn plain" for="importJson" style="display:inline-flex;align-items:center">Import JSON</label><input id="importJson" type="file" accept=".json,application/json" hidden>
+    </div>
+    <p class="help">Images are stored in this browser as data. For best results, use compressed images. Saving activity content does not erase previous student results.</p>
+  </section>
+
   <section class="activity-card">
     <div class="activity-head"><div class="eyebrow">Interactive Learning Activity</div><h1 id="activityTitle"></h1><p id="instructions"></p></div>
     <div class="toolbar">
@@ -61,11 +78,14 @@ main{max-width:1120px;margin:28px auto;padding:0 18px 50px}.activity-card,.score
 <script>
 (() => {
 'use strict';
+const CONFIG_KEY='classmiss_match_activity_v1';
 const RESULTS_KEY='classmiss_match_results_v1';
 const $=id=>document.getElementById(id);
 const clone=o=>JSON.parse(JSON.stringify(o));
-const config=clone(JSON.parse($('activity-config').textContent));
-let selectedA=null, matches={}, shuffledB=[], submitted=false, dragId=null;
+const defaultConfig=JSON.parse($('activity-config').textContent);
+let config=loadConfig(), selectedA=null, matches={}, shuffledB=[], submitted=false, dragId=null;
+function loadConfig(){try{const saved=localStorage.getItem(CONFIG_KEY);if(saved){const c=JSON.parse(saved);if(c&&Array.isArray(c.pairs))return c;}}catch(e){}return clone(defaultConfig);}
+function saveConfig(){localStorage.setItem(CONFIG_KEY,JSON.stringify(config));$('activity-config').textContent=JSON.stringify(config,null,2);}
 function results(){try{return JSON.parse(localStorage.getItem(RESULTS_KEY)||'[]')}catch(e){return []}}
 function shuffle(items){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -110,7 +130,7 @@ function showAnswerFeedback(){
 }
 function submit(){
  if(submitted)return;
- if(!config.pairs.length){$('status').textContent='No matching pairs found.';return;}
+ if(!config.pairs.length){$('status').textContent='The teacher needs to add at least one matching pair.';return;}
  submitted=true;const total=config.pairs.length,correct=config.pairs.filter(p=>matches[p.id]===p.id).length,wrong=total-correct,pct=Math.round(correct/total*100);
  $('totalScore').textContent=total;$('correctScore').textContent=correct;$('wrongScore').textContent=wrong;$('percentScore').textContent=pct+'%';$('scoreCard').classList.add('show');$('submitBtn').hidden=true;$('tryAgainBtn').hidden=false;
  $('status').textContent=pct===100?'Excellent! All matches are correct.':`You got ${correct} out of ${total} correct. Review the feedback and try again.`;
@@ -118,9 +138,34 @@ function submit(){
  renderBoard();renderHistory();
 }
 function renderHistory(){const list=results();$('historyList').innerHTML=list.length?list.slice(0,8).map(r=>`<div class="history-row"><span>${escapeHtml(r.title)} · ${new Date(r.date).toLocaleString()}</span><strong>${r.correct}/${r.total} (${r.percent}%)</strong></div>`).join(''):'<div class="empty">No student results saved in this browser yet.</div>';}
+function teacherMode(on){$('teacherPanel').classList.toggle('show',on);$('modeText').textContent=on?'ON':'OFF';if(on)renderEditor();}
+function renderEditor(){
+ $('editTitle').value=config.title||'';$('editInstructions').value=config.instructions||'';
+ $('pairEditor').innerHTML='';
+ config.pairs.forEach((p,i)=>{
+  const row=document.createElement('div');row.className='pair-row';row.dataset.id=p.id;
+  row.innerHTML=`<div class="pair-edit"><label>Column A · Question ${i+1}</label><input type="text" data-field="a" value="${escapeHtml(p.a)}" aria-label="Column A text"></div>
+  <div class="pair-edit"><label>Column B · Answer</label><input type="text" data-field="b" value="${escapeHtml(p.b)}" aria-label="Column B text">
+  <span class="pair-image">${p.image?'Image attached':''}</span><label class="btn plain" style="padding:7px 9px;min-height:34px;width:max-content">Upload / replace image<input type="file" data-image hidden accept="image/*"></label></div>
+  <button type="button" class="btn danger" data-delete>Delete</button>
+  ${p.image?'<button type="button" class="btn plain" data-remove-image style="grid-column:1/-1;justify-self:start">Remove image</button>':''}`;
+  $('pairEditor').appendChild(row);
+ });
+}
+$('teacherToggle').addEventListener('change',e=>teacherMode(e.target.checked));
+$('editTitle').addEventListener('input',e=>{config.title=e.target.value;renderHeader();});
+$('editInstructions').addEventListener('input',e=>{config.instructions=e.target.value;renderHeader();});
+$('pairEditor').addEventListener('input',e=>{const row=e.target.closest('.pair-row');if(!row)return;const p=config.pairs.find(x=>x.id===row.dataset.id);if(p&&e.target.dataset.field)p[e.target.dataset.field]=e.target.value;});
+$('pairEditor').addEventListener('change',async e=>{if(!e.target.matches('[data-image]')||!e.target.files[0])return;const row=e.target.closest('.pair-row'),p=config.pairs.find(x=>x.id===row.dataset.id),file=e.target.files[0];if(!file.type.startsWith('image/')){alert('Please choose an image file.');return;}if(file.size>2*1024*1024){alert('Please use an image smaller than 2 MB.');return;}const reader=new FileReader();reader.onload=()=>{p.image=reader.result;renderEditor();};reader.readAsDataURL(file);});
+$('pairEditor').addEventListener('click',e=>{const row=e.target.closest('.pair-row');if(!row)return;const id=row.dataset.id;if(e.target.closest('[data-delete]')){if(config.pairs.length===1){alert('Keep at least one pair in the activity.');return;}config.pairs=config.pairs.filter(p=>p.id!==id);renderEditor();}if(e.target.closest('[data-remove-image]')){const p=config.pairs.find(x=>x.id===id);p.image='';renderEditor();}});
+$('addPair').addEventListener('click',()=>{config.pairs.push({id:'p'+Date.now(),a:'New question',b:'New answer',image:''});renderEditor();});
+$('saveActivity').addEventListener('click',()=>{config.title=$('editTitle').value.trim()||'Match the Following';config.instructions=$('editInstructions').value.trim();saveConfig();renderHeader();resetAttempt('Activity saved. Student mode is ready.');alert('Activity saved in this browser. Previous student results are preserved.');});
+$('previewActivity').addEventListener('click',()=>{config.title=$('editTitle').value.trim()||'Match the Following';config.instructions=$('editInstructions').value.trim();renderHeader();resetAttempt('Preview mode: try the activity as a student.');});
 $('submitBtn').addEventListener('click',submit);
 $('restartBtn').addEventListener('click',()=>resetAttempt('Activity restarted. Match the items again.'));
 $('tryAgainBtn').addEventListener('click',()=>resetAttempt('Try again: the answer order has been shuffled.'));
+$('exportJson').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(config,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='classmiss-match-activity.json';a.click();URL.revokeObjectURL(url);});
+$('importJson').addEventListener('change',e=>{const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const data=JSON.parse(reader.result);if(!data.title||!Array.isArray(data.pairs)||!data.pairs.length||data.pairs.some(p=>!p.a||!p.b))throw new Error('Invalid activity JSON');config={version:1,title:String(data.title),instructions:String(data.instructions||''),pairs:data.pairs.map((p,i)=>({id:String(p.id||'p'+i),a:String(p.a),b:String(p.b),image:String(p.image||'')}))};renderEditor();renderHeader();alert('JSON imported. Select Save activity to keep it.');}catch(err){alert('Could not import this file. Please check the JSON structure and ensure every pair has Column A and Column B text.');}};reader.readAsText(file);e.target.value='';});
 renderHeader();resetAttempt();renderHistory();
 })();
 </script>

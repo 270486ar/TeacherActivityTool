@@ -1,0 +1,1178 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#073b8c">
+
+<title>ClassMiss.in | EdTech Solutions, Digital Content & Academic Support</title>
+
+<meta name="description" content="ClassMiss.in supports teachers, tutors and educational institutions with educational apps, interactive learning activities, digital teaching content and academic support.">
+
+<style>
+:root {
+  --navy: #082e70;
+  --blue: #0752b8;
+  --royal: #155bd5;
+  --yellow: #ffcc28;
+  --light: #f3f7ff;
+  --text: #172b4d;
+  --muted: #60718c;
+  --white: #ffffff;
+  --border: #dce6f5;
+  --shadow: 0 8px 25px rgba(15, 55, 110, 0.09);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
+  background: var(--white);
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+}
+
+.container {
+  width: min(1180px, 92%);
+  margin: auto;
+}
+
+/* HEADER */
+
+header {
+  background: white;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+}
+
+.navbar {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--navy);
+}
+
+.logo-icon {
+  font-size: 38px;
+}
+
+.logo-name {
+  font-size: 27px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.logo-name span {
+  color: var(--royal);
+}
+
+.logo-tagline {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 27px;
+}
+
+.nav-links a {
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.nav-links a:hover {
+  color: var(--royal);
+}
+
+.nav-contact {
+  background: var(--royal);
+  color: white !important;
+  padding: 10px 19px;
+  border-radius: 25px;
+}
+
+/* HERO */
+
+.hero {
+  background:
+    radial-gradient(circle at 75% 20%, #2775dc 0%, transparent 35%),
+    linear-gradient(115deg, #06265f, #0752b8 70%, #1769d8);
+  color: white;
+  overflow: hidden;
+}
+
+.hero-grid {
+  min-height: 390px;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 35px;
+  padding-top: 35px;
+  padding-bottom: 35px;
+}
+
+.hero-label {
+  color: #d8e8ff;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+  margin-bottom: 15px;
+}
+
+.hero h1 {
+  font-size: clamp(35px, 5vw, 58px);
+  line-height: 1.08;
+  margin-bottom: 20px;
+  letter-spacing: -1.5px;
+}
+
+.hero h1 span {
+  color: var(--yellow);
+}
+
+.hero p {
+  color: #e5efff;
+  font-size: 18px;
+  max-width: 560px;
+  margin-bottom: 25px;
+}
+
+.primary-button {
+  display: inline-block;
+  background: var(--yellow);
+  color: var(--navy);
+  padding: 13px 25px;
+  border-radius: 30px;
+  font-weight: 800;
+  transition: 0.2s;
+}
+
+.primary-button:hover {
+  background: white;
+  transform: translateY(-2px);
+}
+
+.hero-visual {
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.35);
+  padding: 22px;
+  border-radius: 20px;
+  backdrop-filter: blur(5px);
+}
+
+.visual-heading {
+  background: white;
+  color: var(--navy);
+  padding: 12px;
+  border-radius: 10px;
+  text-align: center;
+  font-size: 19px;
+  font-weight: 800;
+  margin-bottom: 15px;
+}
+
+.visual-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.visual-item {
+  background: white;
+  color: var(--navy);
+  min-height: 95px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.visual-item span {
+  font-size: 32px;
+}
+
+/* SECTION COMMON */
+
+section {
+  scroll-margin-top: 90px;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.section-heading h2 {
+  color: var(--navy);
+  font-size: clamp(26px, 4vw, 35px);
+  line-height: 1.2;
+}
+
+.section-heading p {
+  color: var(--muted);
+  margin-top: 7px;
+}
+
+/* ACTIVITIES */
+
+.activities {
+  padding: 55px 0 45px;
+  background: #fff;
+}
+
+.activity-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 15px;
+}
+
+.activity-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.activity-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 30px rgba(15,55,110,0.15);
+}
+
+.activity-card img {
+  width: calc(100% - 20px);
+  height: 125px;
+  margin: 10px 10px 0;
+  border-radius: 11px;
+  object-fit: cover;
+  background: var(--light);
+}
+
+.card-content {
+  padding: 12px 13px 17px;
+  text-align: center;
+}
+
+.card-content h3 {
+  color: var(--navy);
+  font-size: 16px;
+  margin-bottom: 7px;
+}
+
+.card-content p {
+  color: var(--muted);
+  font-size: 13px;
+  min-height: 60px;
+  line-height: 1.5;
+}
+
+.activity-link {
+  display: inline-block;
+  margin-top: 12px;
+  background: var(--blue);
+  color: white;
+  border-radius: 25px;
+  padding: 9px 17px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.activity-link:hover {
+  background: var(--navy);
+}
+
+/* TEACHING MODEL */
+
+.teaching-model {
+  padding: 25px 0 55px;
+  background: #f7faff;
+}
+
+.model-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.model-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 23px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  box-shadow: var(--shadow);
+}
+
+.model-icon {
+  font-size: 37px;
+}
+
+.model-number {
+  display: inline-flex;
+  background: var(--blue);
+  color: white;
+  width: 27px;
+  height: 27px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-weight: 800;
+  margin-right: 5px;
+}
+
+.model-card h3 {
+  color: var(--navy);
+  font-size: 20px;
+}
+
+.model-card p {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* SERVICES */
+
+.services {
+  padding: 60px 0;
+  background: white;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.service-card {
+  padding: 25px 20px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: white;
+  box-shadow: var(--shadow);
+  transition: 0.2s;
+}
+
+.service-card:hover {
+  border-color: var(--royal);
+  transform: translateY(-4px);
+}
+
+.service-icon {
+  font-size: 34px;
+  margin-bottom: 12px;
+}
+
+.service-card h3 {
+  color: var(--navy);
+  font-size: 17px;
+  margin-bottom: 9px;
+}
+
+.service-card p {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* APP SOLUTIONS */
+
+.app-promotion {
+  padding: 55px 0;
+  color: white;
+  background: linear-gradient(115deg, #06265f, #0752b8);
+}
+
+.app-container {
+  display: grid;
+  grid-template-columns: 1fr 0.9fr;
+  gap: 35px;
+  align-items: center;
+}
+
+.app-promotion .eyebrow {
+  color: #cfe1ff;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.app-promotion h2 {
+  font-size: clamp(30px, 4vw, 43px);
+  line-height: 1.15;
+  margin: 12px 0 17px;
+}
+
+.app-promotion h2 span {
+  color: var(--yellow);
+}
+
+.app-promotion p {
+  color: #e2edff;
+  margin-bottom: 17px;
+}
+
+.app-list {
+  list-style: none;
+  margin-bottom: 25px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+
+.app-list li {
+  color: white;
+  font-size: 14px;
+}
+
+.app-list li::before {
+  content: "✓";
+  color: var(--yellow);
+  font-weight: 900;
+  margin-right: 8px;
+}
+
+.app-button {
+  display: inline-block;
+  background: var(--yellow);
+  color: var(--navy);
+  padding: 13px 20px;
+  border-radius: 9px;
+  font-weight: 800;
+}
+
+.app-button:hover {
+  background: white;
+}
+
+.app-visual {
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 18px;
+  padding: 25px;
+}
+
+.app-visual h3 {
+  text-align: center;
+  margin-bottom: 18px;
+  font-size: 20px;
+}
+
+.app-features {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.app-feature {
+  background: white;
+  color: var(--navy);
+  border-radius: 11px;
+  padding: 16px 8px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.app-feature span {
+  display: block;
+  font-size: 28px;
+  margin-bottom: 5px;
+}
+
+/* ABOUT */
+
+.about {
+  padding: 60px 0;
+  background: var(--light);
+}
+
+.about-content {
+  max-width: 850px;
+  margin: auto;
+  text-align: center;
+}
+
+.about-content p {
+  color: var(--muted);
+  margin-top: 15px;
+}
+
+/* CONTACT */
+
+.contact {
+  padding: 55px 0;
+  background: white;
+}
+
+.contact-panel {
+  background: #f0f5ff;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 35px 20px;
+  text-align: center;
+}
+
+.contact-panel h2 {
+  color: var(--navy);
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.contact-panel p {
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+
+.contact-button {
+  display: inline-block;
+  background: var(--blue);
+  color: white;
+  padding: 12px 23px;
+  border-radius: 25px;
+  font-weight: 700;
+}
+
+.contact-button:hover {
+  background: var(--navy);
+}
+
+/* FOOTER */
+
+footer {
+  background: #041f50;
+  color: white;
+  padding: 25px 0;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.footer-brand {
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.footer-brand span {
+  color: #66a6ff;
+}
+
+.footer-content p {
+  color: #d4e2fa;
+  font-size: 13px;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.2);
+  text-align: center;
+  padding-top: 15px;
+  margin-top: 20px;
+  color: #cbdaf1;
+  font-size: 12px;
+}
+
+/* MOBILE MENU */
+
+.menu-toggle {
+  display: none;
+  border: none;
+  background: var(--royal);
+  color: white;
+  font-size: 23px;
+  padding: 5px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+@media (max-width: 1000px) {
+  .activity-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .navbar {
+    min-height: 68px;
+    flex-wrap: wrap;
+    padding: 10px 0;
+  }
+
+  .logo-name {
+    font-size: 23px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px 0;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .nav-links a {
+    padding: 11px 5px;
+  }
+
+  .nav-contact {
+    text-align: center;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    padding-top: 45px;
+    padding-bottom: 40px;
+  }
+
+  .hero h1 {
+    font-size: 39px;
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
+
+  .activity-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .activity-card img {
+    height: 110px;
+  }
+
+  .model-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .app-container {
+    grid-template-columns: 1fr;
+  }
+
+  .app-list {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (max-width: 420px) {
+  .activity-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .activity-card img {
+    height: 165px;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .app-list {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+  <div class="container navbar">
+
+    <a href="#home" class="logo">
+      <div class="logo-icon">🎓</div>
+      <div>
+        <div class="logo-name">ClassMiss<span>.in</span></div>
+        <div class="logo-tagline">EdTech Solutions for Better Learning</div>
+      </div>
+    </a>
+
+    <button class="menu-toggle" onclick="toggleMenu()" aria-label="Open menu">
+      ☰
+    </button>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#home" onclick="closeMenu()">Home</a>
+      <a href="#activities" onclick="closeMenu()">Activities</a>
+      <a href="#services" onclick="closeMenu()">Our Services</a>
+      <a href="#about" onclick="closeMenu()">About Us</a>
+      <a href="#contact" onclick="closeMenu()">Contact</a>
+    </nav>
+
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+  <div class="container hero-grid">
+
+    <div>
+      <div class="hero-label">
+        INTERACTIVE LEARNING SOLUTIONS
+      </div>
+
+      <h1>
+        Teach Better.<br>
+        Make Learning <span>Interactive!</span>
+      </h1>
+
+      <p>
+        Turn your lesson content into engaging classroom activities.
+        Help students learn by doing with ClassMiss.
+      </p>
+
+      <a href="#activities" class="primary-button">
+        Explore Activities →
+      </a>
+    </div>
+
+    <div class="hero-visual">
+
+      <div class="visual-heading">
+        Learning Through Interaction
+      </div>
+
+      <div class="visual-grid">
+
+        <div class="visual-item">
+          <span>🧩</span>
+          Drag & Drop
+        </div>
+
+        <div class="visual-item">
+          <span>🔗</span>
+          Matching
+        </div>
+
+        <div class="visual-item">
+          <span>🏷️</span>
+          Label Diagram
+        </div>
+
+        <div class="visual-item">
+          <span>🔢</span>
+          Arrange Order
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- LEARNING ACTIVITIES -->
+
+<section class="activities" id="activities">
+
+  <div class="container">
+
+    <div class="section-heading">
+      <h2>Learning Through Interaction</h2>
+      <p>Choose an activity and make your lesson more engaging.</p>
+    </div>
+
+    <div class="activity-grid">
+
+      <!-- 1. DRAG AND DROP -->
+
+      <div class="activity-card">
+        <img
+          src="https://images.openai.com/static-rsc-4/90xLJTo6oOtcjOq-ja35r3FTqAAoEIXjLe9ZbzOLMUOR2epG55UfxkxZltaF7t0gH73VkhJB1yt39Vq8eJKeoFKx5gQtcyJNpcMfjtnEbn7dsmqOOa8Go8CPgu4anGzfwdRnoqRLT3Z4jRyp-pjK5w3WnDOC3E0hxj3nTlE-kE?purpose=inline"
+          alt="Drag and Drop Activity"
+          loading="lazy">
+
+        <div class="card-content">
+          <h3>1. Drag and Drop</h3>
+          <p>Move words, numbers or pictures into the correct answer areas.</p>
+          <a class="activity-link" href="drag-matching-drop.html">Open Activity →</a>
+        </div>
+      </div>
+
+      <!-- 2. DRAG LIST DOWN -->
+
+      <div class="activity-card">
+        <img
+          src="https://images.openai.com/static-rsc-4/BvCjDDNAbj3jeYnZrCq4o5P5ekKhwGZ8umfINdFTXAofYqzXu5Ad2l51Maz7LSO28qOnSUgSDIv8mJI7ZKdCwz5MPRkRgGKRuRyrI4fCDhM28A3Ct2YBJtmR2GWpR0xkSvi1qwvZB3isljhPZpcZyp1HS92z9R1Jo3WrgA18JLE?purpose=inline"
+          alt="Drag List Down Activity"
+          loading="lazy">
+
+        <div class="card-content">
+          <h3>2. Drag List Down</h3>
+          <p>Arrange shuffled words, numbers or items in the correct order.</p>
+          <a class="activity-link" href="drag-list-down.html">Open Activity →</a>
+        </div>
+      </div>
+
+      <!-- 3. LABEL DIAGRAM -->
+
+      <div class="activity-card">
+        <img
+          src="https://images.openai.com/static-rsc-4/zE_KhIE1zCSLxL97J54r4z0rkkcqfg6DQ3pJ97ghoQm9RJ0HWUWMye1Ik74HMI9AciXJWk2qSbJ2pMluIb2DKh1NrbeKgYXHJJg7jOkq8Xmy2yyRa7TZiW4HXm7mkCZcOgR91SZEB-4gTl7kiZ0e9atJbY1xEs-4rCISF4nKy1I?purpose=inline"
+          alt="Label Diagram Activity"
+          loading="lazy">
+
+        <div class="card-content">
+          <h3>3. Label Diagram</h3>
+          <p>Place the correct labels on the matching parts of a diagram.</p>
+          <a class="activity-link" href="label-diagram.html">Open Activity →</a>
+        </div>
+      </div>
+
+      <!-- 4. MATCHING -->
+
+      <div class="activity-card">
+        <img
+          src="https://images.openai.com/static-rsc-4/QBK6S-mv0HQfAcXBK1UFgL8POKdG75UirKj65I3xOuQ4bmGahTzM0ZlT4nyl88nc4wIVpClO014xn-9C0Oh-Hk0xzTMdLeDowTkgv7Z0ySq7rZFJuRzsNfsxhEYV2TSmGGBCvQ5YSuaCATr9hQHwwJZyls6qZyNipanf77BNtsw?purpose=inline"
+          alt="Matching Activity"
+          loading="lazy">
+
+        <div class="card-content">
+          <h3>4. Matching</h3>
+          <p>Match words, pictures, questions and answers.</p>
+          <a class="activity-link" href="matching.html">Open Activity →</a>
+        </div>
+      </div>
+
+      <!-- 5. ARRANGE ORDER -->
+
+      <div class="activity-card">
+        <img
+          src="https://images.openai.com/static-rsc-4/xUYWdNIBeLw4koIFYyES1ty7NQ1MitCPGV9p4WS_rObjJqEU2VuAH2d6WHWHOq2BfpfHoIjqCKkm6GvoAUsF667RKv2byEPG7W1nFLKvoTvh_QkwS4IduWr7RwH4SExu8ni8B3-pucbW5mIqjUM1oku7BzhB68H49RvLtrcnQuqY?purpose=inline"
+          alt="Arrange Order Activity"
+          loading="lazy">
+
+        <div class="card-content">
+          <h3>5. Arrange Order</h3>
+          <p>Put pictures, sentences, events or steps in the correct sequence.</p>
+          <a class="activity-link" href="arrange-order.html">Open Activity →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- THREE STEP TEACHING MODEL -->
+
+<section class="teaching-model">
+
+  <div class="container">
+
+    <div class="section-heading">
+      <h2>A Simple 3-Step Teaching Model</h2>
+      <p>Make every lesson purposeful, interactive and effective.</p>
+    </div>
+
+    <div class="model-grid">
+
+      <div class="model-card">
+        <div class="model-icon">📅</div>
+        <div>
+          <h3><span class="model-number">1</span> PLAN</h3>
+          <p>Set the learning objective and choose an interactive activity.</p>
+        </div>
+      </div>
+
+      <div class="model-card">
+        <div class="model-icon">👥</div>
+        <div>
+          <h3><span class="model-number">2</span> INTERACT</h3>
+          <p>Let students participate using a Smartboard or their devices.</p>
+        </div>
+      </div>
+
+      <div class="model-card">
+        <div class="model-icon">📊</div>
+        <div>
+          <h3><span class="model-number">3</span> REVIEW</h3>
+          <p>Check results, provide feedback and reinforce learning.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- OUR SERVICES -->
+
+<section class="services" id="services">
+
+  <div class="container">
+
+    <div class="section-heading">
+      <h2>Our Services</h2>
+      <p>Practical digital solutions and academic support for educators.</p>
+    </div>
+
+    <div class="services-grid">
+
+      <div class="service-card">
+        <div class="service-icon">📱</div>
+        <h3>Educational App Solutions</h3>
+        <p>Guidance for teachers and coaching centres to create their own branded educational apps and digital platforms.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🛠️</div>
+        <h3>App Training & Support</h3>
+        <p>Training and operational assistance for educational apps, including batch management, tests and technical support.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">📚</div>
+        <h3>Digital Teaching Content</h3>
+        <p>Chapter-wise PowerPoint presentations and teaching materials for digital boards and online classes.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🎯</div>
+        <h3>Gamified Tests & Assessments</h3>
+        <p>Interactive quizzes, question banks and digital assessments to support student practice and learning.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- BUILD YOUR OWN EDUCATIONAL APP -->
+
+<section class="app-promotion" id="app-solutions">
+
+  <div class="container app-container">
+
+    <div>
+
+      <div class="eyebrow">
+        CLASSMISS.IN | EDTECH APP SOLUTIONS
+      </div>
+
+      <h2>
+        Build Your Own<br>
+        <span>Educational App</span>
+      </h2>
+
+      <p>
+        Take your teaching business online with your own branded
+        educational app. A digital learning solution for teachers,
+        tutors, coaching centres and academies.
+      </p>
+
+      <ul class="app-list">
+        <li>Courses & Study Materials</li>
+        <li>Live Classes</li>
+        <li>Online Tests & Assessments</li>
+        <li>Results & Analytics</li>
+        <li>Student Management</li>
+        <li>Your Own Website</li>
+      </ul>
+
+      <a
+        class="app-button"
+        href="https://www.classplusapp.com/create-your-own-app.html"
+        target="_blank"
+        rel="noopener">
+        Explore Educational App Solutions →
+      </a>
+
+    </div>
+
+    <div class="app-visual">
+
+      <h3>Your Digital Teaching Platform</h3>
+
+      <div class="app-features">
+
+        <div class="app-feature">
+          <span>📚</span>
+          Courses
+        </div>
+
+        <div class="app-feature">
+          <span>📝</span>
+          Online Tests
+        </div>
+
+        <div class="app-feature">
+          <span>👥</span>
+          Student Batches
+        </div>
+
+        <div class="app-feature">
+          <span>📊</span>
+          Results
+        </div>
+
+        <div class="app-feature">
+          <span>🎥</span>
+          Live Classes
+        </div>
+
+        <div class="app-feature">
+          <span>🌐</span>
+          Own Website
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT CLASSMISS -->
+
+<section class="about" id="about">
+
+  <div class="container about-content">
+
+    <div class="section-heading">
+      <h2>About ClassMiss.in</h2>
+    </div>
+
+    <p>
+      ClassMiss.in provides EdTech solutions, digital teaching
+      content and academic support to teachers, tutors, coaching
+      centres and educational institutions.
+    </p>
+
+    <p>
+      Our aim is to help educators use digital tools, interactive
+      activities and technology-supported teaching methods to
+      create engaging learning experiences.
+    </p>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+  <div class="container">
+
+    <div class="contact-panel">
+
+      <h2>Let's Make Teaching More Interactive</h2>
+
+      <p>
+        Are you a teacher, tutor or coaching-centre owner?
+        Connect with ClassMiss.in to discuss your educational
+        app, digital content or academic support requirements.
+      </p>
+
+      <!-- Replace the placeholder below with your official contact link -->
+      <a class="contact-button" href="mailto:YOUR_EMAIL_ADDRESS">
+        Contact ClassMiss.in →
+      </a>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+  <div class="container">
+
+    <div class="footer-content">
+
+      <div class="footer-brand">
+        ClassMiss<span>.in</span>
+      </div>
+
+      <p>
+        EdTech Solutions, Digital Content & Academic Support
+      </p>
+
+      <p>
+        Making Teaching Interactive and Digital Learning Engaging.
+      </p>
+
+    </div>
+
+    <div class="footer-bottom">
+      © <span id="year"></span> ClassMiss.in. All Rights Reserved.
+    </div>
+
+  </div>
+
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById("navLinks").classList.toggle("active");
+}
+
+function closeMenu() {
+  document.getElementById("navLinks").classList.remove("active");
+}
+
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>

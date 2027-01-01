@@ -1,0 +1,608 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClassMiss.in | Interactive Teaching Activities</title>
+
+<style>
+:root {
+  --blue:#1746a2;
+  --royal:#2563eb;
+  --navy:#102b65;
+  --yellow:#ffcf33;
+  --light:#f3f7ff;
+  --text:#24324a;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html { scroll-behavior:smooth; }
+
+body {
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--text);
+  background:white;
+  line-height:1.6;
+}
+
+header {
+  background:white;
+  padding:15px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  box-shadow:0 2px 12px #0000000d;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+
+.brand {
+  color:var(--blue);
+  font-size:27px;
+  font-weight:800;
+}
+
+.brand span { color:var(--royal); }
+
+.header-tag {
+  color:#52627b;
+  font-size:13px;
+}
+
+.hero {
+  background:linear-gradient(120deg,#102b65,#1d4ed8);
+  color:white;
+  padding:65px 7%;
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  gap:35px;
+  align-items:center;
+  overflow:hidden;
+}
+
+.hero-label {
+  display:inline-block;
+  background:#ffffff20;
+  border:1px solid #ffffff55;
+  border-radius:30px;
+  padding:7px 16px;
+  font-size:13px;
+  margin-bottom:18px;
+}
+
+.hero h1 {
+  font-size:clamp(32px,5vw,52px);
+  line-height:1.15;
+  margin-bottom:20px;
+}
+
+.hero h1 span { color:var(--yellow); }
+
+.hero p {
+  color:#e4edff;
+  font-size:17px;
+  max-width:580px;
+  margin-bottom:25px;
+}
+
+.primary-btn {
+  display:inline-block;
+  background:var(--yellow);
+  color:#172c57;
+  padding:13px 24px;
+  border-radius:9px;
+  font-weight:bold;
+  text-decoration:none;
+}
+
+.primary-btn:hover { background:white; }
+
+.hero-visual {
+  background:#ffffff12;
+  border:1px solid #ffffff30;
+  border-radius:22px;
+  padding:24px;
+  text-align:center;
+}
+
+.hero-visual h2 {
+  font-size:21px;
+  margin-bottom:20px;
+}
+
+.visual-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+
+.visual-item {
+  background:white;
+  color:var(--navy);
+  padding:17px 8px;
+  border-radius:13px;
+  font-weight:bold;
+  font-size:14px;
+}
+
+.visual-item span {
+  display:block;
+  font-size:30px;
+  margin-bottom:5px;
+}
+
+.intro {
+  max-width:950px;
+  margin:auto;
+  text-align:center;
+  padding:55px 20px 35px;
+}
+
+.intro h2 {
+  color:var(--navy);
+  font-size:30px;
+  margin-bottom:12px;
+}
+
+.intro p {
+  color:#64748b;
+  font-size:16px;
+}
+
+.activities {
+  background:var(--light);
+  padding:45px 6% 60px;
+}
+
+.section-heading {
+  text-align:center;
+  margin-bottom:32px;
+}
+
+.section-heading h2 {
+  color:var(--navy);
+  font-size:29px;
+  margin-bottom:8px;
+}
+
+.section-heading p { color:#64748b; }
+
+.activity-grid {
+  max-width:1150px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+}
+
+.activity-card {
+  background:white;
+  border-radius:17px;
+  overflow:hidden;
+  border:1px solid #e3eaf7;
+  box-shadow:0 5px 18px #173c9b0c;
+  transition:.25s;
+}
+
+.activity-card:hover {
+  transform:translateY(-5px);
+  box-shadow:0 12px 26px #173c9b20;
+}
+
+.card-art {
+  height:150px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:65px;
+}
+
+.art1 {background:#dceaff;}
+.art2 {background:#dcfce7;}
+.art3 {background:#fff0ce;}
+.art4 {background:#f0e5ff;}
+.art5 {background:#ffe3ed;}
+
+.card-content { padding:20px; }
+
+.card-content h3 {
+  color:var(--navy);
+  font-size:19px;
+  margin-bottom:9px;
+}
+
+.card-content p {
+  color:#64748b;
+  font-size:14px;
+  min-height:68px;
+  margin-bottom:16px;
+}
+
+.activity-link {
+  display:block;
+  text-align:center;
+  text-decoration:none;
+  background:var(--royal);
+  color:white;
+  padding:11px;
+  border-radius:8px;
+  font-size:14px;
+  font-weight:bold;
+}
+
+.activity-link:hover { background:var(--navy); }
+
+.method {
+  padding:55px 6%;
+  background:white;
+}
+
+.method-grid {
+  max-width:1050px;
+  margin:30px auto 0;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+}
+
+.method-card {
+  padding:25px 20px;
+  border-radius:15px;
+  background:#f5f8ff;
+  border:1px solid #e0e9fc;
+  text-align:center;
+}
+
+.method-number {
+  width:53px;
+  height:53px;
+  border-radius:50%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  margin:0 auto 14px;
+  background:var(--royal);
+  color:white;
+  font-weight:bold;
+  font-size:21px;
+}
+
+.method-card h3 {
+  color:var(--navy);
+  margin-bottom:8px;
+}
+
+.method-card p {
+  color:#64748b;
+  font-size:14px;
+}
+
+.benefits {
+  background:#edf4ff;
+  padding:45px 7%;
+  text-align:center;
+}
+
+.benefits h2 {
+  color:var(--navy);
+  font-size:27px;
+  margin-bottom:20px;
+}
+
+.benefit-list {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:13px;
+}
+
+.benefit {
+  background:white;
+  padding:12px 19px;
+  border-radius:30px;
+  color:#24467f;
+  font-weight:bold;
+  font-size:14px;
+}
+
+.closing {
+  background:linear-gradient(120deg,#102b65,#2563eb);
+  text-align:center;
+  color:white;
+  padding:45px 20px;
+}
+
+.closing h2 {
+  font-size:29px;
+  margin-bottom:10px;
+}
+
+.closing p {
+  color:#e0eaff;
+  margin-bottom:22px;
+}
+
+footer {
+  background:#0c204a;
+  color:#dce7ff;
+  text-align:center;
+  padding:23px 15px;
+  font-size:13px;
+}
+
+footer strong {
+  color:var(--yellow);
+  font-size:19px;
+}
+
+@media(max-width:850px) {
+  .hero {
+    grid-template-columns:1fr;
+    text-align:center;
+  }
+
+  .hero p { margin-left:auto; margin-right:auto; }
+
+  .activity-grid { grid-template-columns:repeat(2,1fr); }
+}
+
+@media(max-width:550px) {
+  header { padding:13px 16px; }
+  .brand { font-size:23px; }
+  .header-tag { display:none; }
+
+  .hero { padding:45px 20px; }
+
+  .hero h1 { font-size:35px; }
+
+  .activity-grid,
+  .method-grid { grid-template-columns:1fr; }
+
+  .card-content p { min-height:0; }
+
+  .intro h2,
+  .section-heading h2 { font-size:25px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">ClassMiss<span>.in</span></div>
+  <div class="header-tag">Interactive Teaching & Learning</div>
+</header>
+
+<!-- INTRODUCTION -->
+<section class="hero">
+
+  <div>
+    <div class="hero-label">✦ INTERACTIVE LEARNING MODELS</div>
+
+    <h1>
+      Teach Better.<br>
+      Make Learning <span>Interactive!</span>
+    </h1>
+
+    <p>
+      Turn your lesson content into engaging classroom activities.
+      Help students learn by doing through dragging, matching,
+      labelling and arranging.
+    </p>
+
+    <a href="#activities" class="primary-btn">
+      Explore Activities &nbsp; →
+    </a>
+  </div>
+
+  <div class="hero-visual">
+    <h2>Learning Through Interaction</h2>
+
+    <div class="visual-grid">
+      <div class="visual-item">
+        <span>↕️</span>
+        Drag & Drop
+      </div>
+
+      <div class="visual-item">
+        <span>🔗</span>
+        Matching
+      </div>
+
+      <div class="visual-item">
+        <span>🏷️</span>
+        Label Diagram
+      </div>
+
+      <div class="visual-item">
+        <span>🔢</span>
+        Arrange Order
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ABOUT -->
+<section class="intro">
+  <h2>From Teaching to Active Learning</h2>
+
+  <p>
+    Students learn by doing, not only by listening.
+    ClassMiss Interactive Activity Tools help teachers
+    present lesson content as practical learning tasks.
+    Teachers can prepare questions, pictures, labels and
+    instructions, then use the activities on a Smartboard
+    or share them with students on their devices.
+  </p>
+</section>
+
+<!-- FIVE ACTIVITIES -->
+<section class="activities" id="activities">
+
+  <div class="section-heading">
+    <h2>Explore Interactive Activities</h2>
+    <p>Choose an activity to make your lesson more engaging.</p>
+  </div>
+
+  <div class="activity-grid">
+
+    <div class="activity-card">
+      <div class="card-art art1">🧩</div>
+      <div class="card-content">
+        <h3>1. Drag and Drop</h3>
+        <p>
+          Students move numbers, words or pictures into
+          the correct answer boxes. Useful for Maths,
+          English and Science practice.
+        </p>
+        <a class="activity-link" href="drag-drop.html">
+          Explore Activity →
+        </a>
+      </div>
+    </div>
+
+    <div class="activity-card">
+      <div class="card-art art2">📋</div>
+      <div class="card-content">
+        <h3>2. Drag List Down</h3>
+        <p>
+          Students arrange shuffled words, numbers,
+          sentences or items into the correct vertical order.
+        </p>
+        <a class="activity-link" href="drag-list-down.html">
+          Explore Activity →
+        </a>
+      </div>
+    </div>
+
+    <div class="activity-card">
+      <div class="card-art art3">🏷️</div>
+      <div class="card-content">
+        <h3>3. Label Diagram</h3>
+        <p>
+          Students move labels onto the correct parts
+          of a picture, chart or educational diagram.
+        </p>
+        <a class="activity-link" href="label-diagram.html">
+          Explore Activity →
+        </a>
+      </div>
+    </div>
+
+    <div class="activity-card">
+      <div class="card-art art4">🔗</div>
+      <div class="card-content">
+        <h3>4. Matching</h3>
+        <p>
+          Students connect words with meanings,
+          pictures with names, and questions with
+          their correct answers.
+        </p>
+        <a class="activity-link" href="matching.html">
+          Explore Activity →
+        </a>
+      </div>
+    </div>
+
+    <div class="activity-card">
+      <div class="card-art art5">🔢</div>
+      <div class="card-content">
+        <h3>5. Arrange Order</h3>
+        <p>
+          Students put steps, events, sentences,
+          pictures or numbers into the correct sequence.
+        </p>
+        <a class="activity-link" href="arrange-order.html">
+          Explore Activity →
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TEACHING METHOD -->
+<section class="method">
+
+  <div class="section-heading">
+    <h2>A Simple Interactive Teaching Model</h2>
+    <p>Three steps to make classroom learning more effective.</p>
+  </div>
+
+  <div class="method-grid">
+
+    <div class="method-card">
+      <div class="method-number">1</div>
+      <h3>PLAN</h3>
+      <p>
+        Set the learning objective. Prepare the lesson
+        content and choose a suitable interactive activity.
+      </p>
+    </div>
+
+    <div class="method-card">
+      <div class="method-number">2</div>
+      <h3>INTERACT</h3>
+      <p>
+        Present the activity on a Smartboard or student
+        device. Let students participate and complete tasks.
+      </p>
+    </div>
+
+    <div class="method-card">
+      <div class="method-number">3</div>
+      <h3>REVIEW</h3>
+      <p>
+        Check answers, give feedback, discuss mistakes
+        and repeat the activity to strengthen understanding.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="benefits">
+
+  <h2>Make Every Lesson More Interactive</h2>
+
+  <div class="benefit-list">
+    <div class="benefit">✓ Smartboard Friendly</div>
+    <div class="benefit">✓ Student Device Friendly</div>
+    <div class="benefit">✓ Visual Learning</div>
+    <div class="benefit">✓ Active Participation</div>
+    <div class="benefit">✓ Practice & Review</div>
+  </div>
+
+</section>
+
+<!-- CLOSING -->
+<section class="closing">
+  <h2>Focus on Teaching. Inspire Learning.</h2>
+
+  <p>
+    Make your classroom more engaging with
+    interactive digital activities.
+  </p>
+
+  <a href="#activities" class="primary-btn">
+    Start Exploring Activities →
+  </a>
+</section>
+
+<footer>
+  <strong>ClassMiss.in</strong><br>
+  EdTech Solutions, Digital Content & Academic Support<br>
+  Making Teaching Interactive and Digital Learning Engaging.
+</footer>
+
+</body>
+</html>

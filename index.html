@@ -370,6 +370,108 @@ footer strong {
   .intro h2,
   .section-heading h2 { font-size:25px; }
 }
+/* BUILD YOUR OWN EDUCATIONAL APP */
+
+.app-promotion {
+  background: linear-gradient(120deg, #102b65, #2563eb);
+  color: white;
+  padding: 55px 7%;
+}
+
+.app-container {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 35px;
+  align-items: center;
+}
+
+.app-promotion h2 {
+  font-size: clamp(28px, 4vw, 38px);
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+.app-promotion h2 span {
+  color: #ffcf33;
+}
+
+.app-promotion p {
+  color: #e4edff;
+  margin-bottom: 18px;
+}
+
+.app-promotion ul {
+  list-style: none;
+  margin-bottom: 24px;
+}
+
+.app-promotion li {
+  margin: 10px 0;
+  color: #f3f7ff;
+}
+
+.app-promotion li::before {
+  content: "✓";
+  color: #ffcf33;
+  font-weight: bold;
+  margin-right: 10px;
+}
+
+.app-button {
+  display: inline-block;
+  background: #ffcf33;
+  color: #102b65;
+  padding: 13px 22px;
+  border-radius: 9px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.app-button:hover {
+  background: white;
+}
+
+.app-visual {
+  background: #ffffff15;
+  border: 1px solid #ffffff40;
+  border-radius: 18px;
+  padding: 24px;
+}
+
+.app-visual h3 {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.app-features {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.app-feature {
+  background: white;
+  color: #102b65;
+  border-radius: 11px;
+  padding: 17px 8px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.app-feature span {
+  display: block;
+  font-size: 28px;
+  margin-bottom: 5px;
+}
+
+@media(max-width:850px) {
+  .app-container {
+    grid-template-columns: 1fr;
+  }
+}
 </style>
 </head>
 
@@ -603,6 +705,92 @@ footer strong {
   EdTech Solutions, Digital Content & Academic Support<br>
   Making Teaching Interactive and Digital Learning Engaging.
 </footer>
+
+<!-- BUILD YOUR OWN EDUCATIONAL APP -->
+
+<section class="app-promotion">
+
+  <div class="app-container">
+
+    <div>
+
+      <div class="hero-label">
+        CLASSMISS.IN | EDTECH APP SOLUTIONS
+      </div>
+
+      <h2>
+        Build Your Own<br>
+        <span>Educational App</span>
+      </h2>
+
+      <p>
+        Take your teaching business online with your own
+        branded educational app. A digital learning solution
+        for teachers, tutors, coaching centres and academies.
+      </p>
+
+      <ul>
+        <li>Your own branded educational app</li>
+        <li>Online courses and study materials</li>
+        <li>Online tests and assessments</li>
+        <li>Student and batch management</li>
+        <li>Live classes and video lectures</li>
+        <li>Your own educational website</li>
+      </ul>
+
+      <a
+        class="app-button"
+        href="https://www.classplusapp.com/create-your-own-app.html"
+        target="_blank"
+        rel="noopener">
+        Explore Build Your Own App →
+      </a>
+
+    </div>
+
+    <div class="app-visual">
+
+      <h3>Your Digital Teaching Platform</h3>
+
+      <div class="app-features">
+
+        <div class="app-feature">
+          <span>📚</span>
+          Courses
+        </div>
+
+        <div class="app-feature">
+          <span>📝</span>
+          Online Tests
+        </div>
+
+        <div class="app-feature">
+          <span>👥</span>
+          Student Batches
+        </div>
+
+        <div class="app-feature">
+          <span>📊</span>
+          Results
+        </div>
+
+        <div class="app-feature">
+          <span>🎥</span>
+          Live Classes
+        </div>
+
+        <div class="app-feature">
+          <span>🌐</span>
+          Own Website
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
 
 </body>
 </html>
